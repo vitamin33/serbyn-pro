@@ -16,7 +16,7 @@
  *   node scripts/indexnow.mjs             submit (npm run indexnow)
  *
  * Vercel: run as a post-build step only when VERCEL_ENV === 'production'
- * (see "vercel-build" in package.json). Any other environment skips.
+ * (see "postbuild" in package.json). Any other environment skips.
  * Note the post-build runs before the new deployment is live, so the first
  * production deploy can race the key file; a failed submit never fails the build.
  */
@@ -27,7 +27,16 @@ import path from 'node:path';
 const HOST = 'serbyn.io';
 const KEY = '9b2cc94f75734fdbad0f12e7cd94d7bd';
 const SITEMAP_URL = `https://${HOST}/sitemap.xml`;
-const ENDPOINT = 'https://api.indexnow.org/indexnow';
+// api.indexnow.org and bing.com answer 403 "UserForbiddedToAccessSite" for
+// this key (checked 2026-12-04/05). Other participants accept it and share
+// submissions with Bing (a 2026-12-04 Yandex submit showed up in Bing
+// Webmaster Tools > IndexNow). Try them in order, stop at the first 2xx.
+// Yandex is last because it is unreachable from some networks (Ukraine).
+const ENDPOINTS = [
+  'https://search.seznam.cz/indexnow',
+  'https://indexnow.yep.com/indexnow',
+  'https://yandex.com/indexnow',
+];
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has('--dry-run');
@@ -70,15 +79,24 @@ async function main() {
     return;
   }
 
-  const post = await fetch(ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify(payload),
-  });
-  console.log(
-    `[indexnow] submitted ${urlList.length} URLs: HTTP ${post.status}`
-  );
-  if (post.status >= 400 && !fromBuild) process.exitCode = 1;
+  for (const endpoint of ENDPOINTS) {
+    try {
+      const post = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(20000),
+      });
+      console.log(
+        `[indexnow] ${endpoint}: ${urlList.length} URLs, HTTP ${post.status}`
+      );
+      if (post.ok) return;
+    } catch (err) {
+      console.log(`[indexnow] ${endpoint}: ${err.cause?.code || err.message}`);
+    }
+  }
+  console.error('[indexnow] every endpoint failed');
+  if (!fromBuild) process.exitCode = 1;
 }
 
 main().catch(err => {
