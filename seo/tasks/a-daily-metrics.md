@@ -12,10 +12,10 @@ STEPS
 1. State branch. Run `git fetch origin`. Check whether an open PR from `claude/seo-data` into `main` exists (`gh pr list --head claude/seo-data --state open`, or your GitHub tools).
    - Open PR exists: `git checkout -B claude/seo-data origin/claude/seo-data` then `git rebase origin/main`. If the rebase conflicts, `git rebase --abort` and treat it as a failure.
    - No open PR (none yet, or it was merged or closed): `git checkout -B claude/seo-data origin/main`.
-2. Snapshot. `D` = today in UTC minus 3 days. Run `node scripts/seo/snapshot.mjs`. It writes `seo/metrics/D.csv`. If it exits with "already exists", result is `skip`, go to step 5.
+2. Snapshot. `D` = today in UTC minus 3 days. Run `node scripts/seo/snapshot.mjs`. It writes `seo/metrics/D.csv`. If it exits with "already exists", note `D` as skipped and continue with step 3 (do not stop: the backfill still runs).
 3. Backfill. For each of the 7 dates before `D` that has no `seo/metrics/<date>.csv`, run `node scripts/seo/snapshot.mjs <date>`. Stop backfilling at the first failure and report it.
 4. Check each file written in this run: first line is the header `date,path,clicks,...`, and every row's `date` equals the date in the filename. If not, delete that file and treat it as a failure.
-5. Append exactly one line to `seo/log.md`:
+5. Result: `fail` if any snapshot failed; `ok` if at least one file was written; `skip` if nothing needed writing. Append exactly one line to `seo/log.md`:
    `YYYY-MM-DD HH:MM UTC | metrics | ok|skip|fail | <files written and their row counts, or the exact error line>`
 6. Commit `seo: metrics <D>` and `git push --force-with-lease origin claude/seo-data`. If the push is rejected, fetch, rebase once and push again. If it is rejected again, stop and say so in your final message.
 7. If no open PR from `claude/seo-data` into `main` exists, open one. Title `seo: data (rolling)`. Body: `Rolling PR for seo/ state: daily metrics, run log, backlog, playbook and reports. Merge any time; the next run starts a fresh branch from main.`
