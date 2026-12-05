@@ -10,6 +10,9 @@
  * Usage:
  *   node scripts/seo/posthog.mjs visits 2026-12-01 [end]
  *     CSV: path,pageviews,visitors,newsletter_subscribe,blog_cta_click,crosslink_click
+ *   node scripts/seo/posthog.mjs referrers 2026-11-01 [end]
+ *     CSV: path,referring_domain,pageviews (external referrers only; use it to
+ *     see visits from chatgpt.com, perplexity.ai, claude.ai, copilot, etc.)
  *
  * Conversions are attributed to the page the event fired on ($pathname).
  * Exits non-zero on any API error; never prints the key.
@@ -37,7 +40,8 @@ function fail(msg) {
 }
 
 const [cmd, start, endArg] = process.argv.slice(2);
-if (cmd !== 'visits') fail('usage: posthog.mjs visits <start> [end]');
+if (cmd !== 'visits' && cmd !== 'referrers')
+  fail('usage: posthog.mjs visits|referrers <start> [end]');
 // In a Claude cloud environment the key is a network secret: the proxy adds
 // the Authorization header itself, so set POSTHOG_AUTH=proxy and no key.
 const PROXY_AUTH = process.env.POSTHOG_AUTH === 'proxy';
@@ -47,7 +51,13 @@ const date = /^\d{4}-\d{2}-\d{2}$/;
 const end = endArg || start;
 if (!date.test(start || '') || !date.test(end)) fail('dates must be YYYY-MM-DD');
 
-const hogql = `
+const range = `toDate(timestamp) >= toDate('${start}') AND toDate(timestamp) <= toDate('${end}')
+    AND properties.$host = 'serbyn.io'`;
+
+const QUERIES = {
+  visits: {
+    header: 'path,pageviews,visitors,newsletter_subscribe,blog_cta_click,crosslink_click',
+    hogql: `
   SELECT
     properties.$pathname AS path,
     countIf(event = '$pageview') AS pageviews,
@@ -56,12 +66,30 @@ const hogql = `
     countIf(event = 'blog_cta_click') AS blog_cta_click,
     countIf(event = 'blog_crosslink_click') AS crosslink_click
   FROM events
-  WHERE toDate(timestamp) >= toDate('${start}') AND toDate(timestamp) <= toDate('${end}')
-    AND properties.$host = 'serbyn.io'
+  WHERE ${range}
     AND event IN ('$pageview', 'newsletter_subscribe', 'blog_cta_click', 'blog_crosslink_click')
   GROUP BY path
   ORDER BY pageviews DESC
-  LIMIT 1000`;
+  LIMIT 1000`,
+  },
+  referrers: {
+    header: 'path,referring_domain,pageviews',
+    hogql: `
+  SELECT
+    properties.$pathname AS path,
+    properties.$referring_domain AS referring_domain,
+    count() AS pageviews
+  FROM events
+  WHERE ${range}
+    AND event = '$pageview'
+    AND referring_domain NOT IN ('$direct', 'serbyn.io', '')
+    AND referring_domain IS NOT NULL
+  GROUP BY path, referring_domain
+  ORDER BY pageviews DESC
+  LIMIT 1000`,
+  },
+};
+const { header, hogql } = QUERIES[cmd];
 
 const res = await fetch(`${HOST}/api/projects/${PROJECT}/query/`, {
   method: 'POST',
@@ -75,5 +103,5 @@ if (!res.ok) fail(`query HTTP ${res.status}: ${(await res.text()).slice(0, 300)}
 const { results = [] } = await res.json();
 
 const csv = v => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-console.log('start,end,path,pageviews,visitors,newsletter_subscribe,blog_cta_click,crosslink_click');
+console.log(`start,end,${header}`);
 for (const r of results) console.log([start, end, ...r].map(v => csv(v ?? '')).join(','));
