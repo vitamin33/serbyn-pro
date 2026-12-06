@@ -47,6 +47,17 @@ if (cmd !== 'visits' && cmd !== 'referrers')
 const PROXY_AUTH = process.env.POSTHOG_AUTH === 'proxy';
 if (!PROJECT || (!KEY && !PROXY_AUTH))
   fail('set POSTHOG_PROJECT_ID and POSTHOG_PERSONAL_API_KEY (or POSTHOG_AUTH=proxy)');
+// Node's fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY=1, so without it
+// the request skips the proxy and arrives with no key (HTTP 401, checked in
+// the serbyn-seo environment on 2026-12-06). Re-run this script with it set.
+if (PROXY_AUTH && process.env.NODE_USE_ENV_PROXY !== '1') {
+  const { spawnSync } = await import('node:child_process');
+  const r = spawnSync(process.execPath, process.argv.slice(1), {
+    stdio: 'inherit',
+    env: { ...process.env, NODE_USE_ENV_PROXY: '1', NODE_NO_WARNINGS: '1' },
+  });
+  process.exit(r.status ?? 1);
+}
 const date = /^\d{4}-\d{2}-\d{2}$/;
 const end = endArg || start;
 if (!date.test(start || '') || !date.test(end)) fail('dates must be YYYY-MM-DD');
