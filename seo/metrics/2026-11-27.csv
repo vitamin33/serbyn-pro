@@ -1,0 +1,8 @@
+date,path,clicks,impressions,ctr,position,pageviews,visitors,newsletter_subscribe,blog_cta_click,crosslink_click
+2026-11-27,/blog/audit-claude-code-codex-session-logs-locally,0,4,0.0000,43.50,0,0,0,0,0
+2026-11-27,/blog/the-api-served-a-different-model-and-my-check-passed,0,4,0.0000,4.50,0,0,0,0,0
+2026-11-27,/blog/claude-code-prompt-cache-rebuild-cost,0,2,0.0000,44.00,0,0,0,0,0
+2026-11-27,/blog/enforced-checkpoint-0-of-40-silent-failures-vs-22-of-40,0,1,0.0000,15.00,0,0,0,0,0
+2026-11-27,/blog/one-sided-contracts-break-agent-pipelines,0,1,0.0000,8.00,0,0,0,0,0
+2026-11-27,/blog/self-verification-cost-1-64x-and-caught-nothing,0,1,0.0000,6.00,0,0,0,0,0
+2026-11-27,/llm-cost-teardown,0,1,0.0000,6.00,0,0,0,0,0

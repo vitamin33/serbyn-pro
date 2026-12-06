@@ -1,0 +1,10 @@
+date,path,clicks,impressions,ctr,position,pageviews,visitors,newsletter_subscribe,blog_cta_click,crosslink_click
+2026-12-03,/blog/audit-claude-code-codex-session-logs-locally,0,13,0.0000,58.77,0,0,0,0,0
+2026-12-03,/blog/what-is-a-false-green-ai-coding-agent,0,5,0.0000,32.80,0,0,0,0,0
+2026-12-03,/blog/claude-code-prompt-cache-rebuild-triggers,0,4,0.0000,32.50,0,0,0,0,0
+2026-12-03,/blog/claude-code-stop-hook-test-after-last-edit,0,2,0.0000,86.00,0,0,0,0,0
+2026-12-03,/blog/self-verification-cost-1-64x-and-caught-nothing,0,2,0.0000,43.50,0,0,0,0,0
+2026-12-03,/,0,1,0.0000,3.00,1,1,0,0,0
+2026-12-03,/audit,0,1,0.0000,52.00,1,1,0,0,0
+2026-12-03,/blog/enforced-checkpoint-0-of-40-silent-failures-vs-22-of-40,0,1,0.0000,2.00,0,0,0,0,0
+2026-12-03,/blog/one-sided-contracts-break-agent-pipelines,0,1,0.0000,96.00,0,0,0,0,0
