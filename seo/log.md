@@ -8,3 +8,4 @@ task = setup · metrics · draft · refresh · weekly · monthly. result = ok ·
 2026-12-06 16:40 UTC | metrics | fail | [snapshot] ERROR scripts/seo/posthog.mjs failed: [posthog] ERROR query HTTP 403: {"type":"authentication_error","code":"not_authenticated","detail":"Authentication credentials were not provided.","attr":null}
 2026-12-06 17:33 UTC | metrics | ok | 2026-12-03.csv 9 rows, 2026-12-01.csv 6, 2026-11-30.csv 5, 2026-11-29.csv 3, 2026-11-28.csv 5, 2026-11-27.csv 7, 2026-11-26.csv 9
 2026-12-06 17:41 UTC | refresh | ok | https://github.com/vitamin33/serbyn-pro/pull/25
+2026-12-07 05:02 UTC | metrics | ok | 2026-12-04.csv 7 rows
