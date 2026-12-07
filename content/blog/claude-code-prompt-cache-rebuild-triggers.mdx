@@ -1,9 +1,10 @@
 ---
-title: 'What triggers a Claude Code prompt-cache rebuild'
+title: 'Claude Code "prompt cache has likely expired": what triggers the rebuild'
 slug: claude-code-prompt-cache-rebuild-triggers
-description: 'Seven triggers checked against 30 days of my own Claude Code logs: an hour of idle time, a model switch, compaction, subagents, resume, effort, and tools.'
+description: 'What "the prompt cache has likely expired, so your next message will re-cache" means, and the 7 triggers I checked in 30 days of my own Claude Code logs.'
 date: '2026-11-20'
 keywords:
+  - the prompt cache has likely expired, so your next message will re-cache
   - claude code cache invalidation
   - claude code prompt cache rebuild
   - claude code cache ttl
@@ -13,7 +14,20 @@ category: engineering
 author: Vitalii Serbyn
 featured: false
 draft: false
+updated: '2026-12-06'
 ---
+
+If Claude Code tells you the prompt cache has likely expired and your next message will re-cache, the cached copy of your conversation is gone. The next request writes it again, and a long session pays for that write at a higher price than a normal turn. In my logs the main conversation kept its cache for one hour after the last request, and subagents kept it for five minutes.
+
+## What "the prompt cache has likely expired, so your next message will re-cache" means
+
+Claude Code sends the whole conversation with every request. The cache lets the API read most of it at a small part of the normal price. When the cached entry is gone, the next request has to write the conversation into the cache again. That is a rebuild. In my logs the average rebuild after an hour away wrote 343k tokens. The write costs 2 times the normal input price for the one-hour cache and 1.25 times for the five-minute one. These are the rates my status line uses, listed in the [claude-code-statusline README](https://github.com/vitamin33/claude-code-statusline).
+
+The cost of one rebuild depends on the size of your session. The cost over a month is in [24% of my Claude Code spend was prompt-cache rebuilds](/blog/claude-code-prompt-cache-rebuild-cost), where coming back after more than an hour was 69% of rebuild dollars.
+
+I did not capture the exact text of this message from my own logs, so I cannot tell you when Claude Code shows it. The counts below are what actually happened to the cache.
+
+## The short answer in numbers
 
 In 30 days of my own Claude Code logs, 486 of 502 messages sent after more than an hour away rebuilt the prompt cache. All 27 model switches did too. A change of effort level did it 0 times out of 17. This page goes through each trigger and says if I measured it, if Anthropic documents it, or if I could not check it.
 
