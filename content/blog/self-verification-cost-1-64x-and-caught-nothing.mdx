@@ -77,7 +77,7 @@ In a real pipeline a false alarm costs more than tokens. It is a correct change 
 
 ## What This Does Not Show
 
-One model, one provider's pricing. The 1.64x is a property of this tariff, where cached input is cheap and reasoning is billed as output. I did not test a provider without prompt caching. I have no number for how much higher the multiplier would go, only that cheap cache hits are doing real work to hold this one at 1.64x.
+One model, one provider's pricing. The 1.64x is a property of this tariff, where cached input is cheap and reasoning is billed as output. I did not test a provider without prompt caching. I have no number for how much higher the multiplier would go, only that cheap cache hits are doing real work to hold this one at 1.64x. Cache hits are only cheap while the cache lives. What it costs when it expires, on my own Claude Code sessions, is in [24% of my Claude Code spend was prompt-cache rebuilds](/blog/claude-code-prompt-cache-rebuild-cost).
 
 Small tasks, low error rate. This experiment has no data on tasks the model often gets wrong. The arithmetic says a review step needs errors to catch to earn its cost. Whether it pays for itself at a 30% first-try error rate is a prediction from that arithmetic, and I have not measured it. This post argues for measuring before buying review.
 
