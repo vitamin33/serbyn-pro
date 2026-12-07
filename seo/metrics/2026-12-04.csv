@@ -1,0 +1,8 @@
+date,path,clicks,impressions,ctr,position,pageviews,visitors,newsletter_subscribe,blog_cta_click,crosslink_click
+2026-12-04,/blog/audit-claude-code-codex-session-logs-locally,0,9,0.0000,65.00,0,0,0,0,0
+2026-12-04,/blog/claude-code-prompt-cache-rebuild-triggers,0,6,0.0000,45.00,0,0,0,0,0
+2026-12-04,/,0,1,0.0000,3.00,0,0,0,0,0
+2026-12-04,/blog/claude-code-stop-hook-test-after-last-edit,0,1,0.0000,66.00,0,0,0,0,0
+2026-12-04,/blog/self-verification-cost-1-64x-and-caught-nothing,0,1,0.0000,27.00,0,0,0,0,0
+2026-12-04,/blog/the-api-served-a-different-model-and-my-check-passed,0,1,0.0000,10.00,0,0,0,0,0
+2026-12-04,/blog/nine-times-the-eval-tried-to-lie-to-me,0,0,,,1,1,0,0,0

@@ -56,3 +56,5 @@ timezone, so the two can disagree by a few hours at day edges.
 - 2026-12-05: the coined-term posts ("false green") get few impressions:
   /blog/what-is-a-false-green-ai-coding-agent 27 impr in 3 months, while the
   how-to post on session logs got 107. Same window. Too little data to call.
+- 2026-12-07: new posts get impressions inside the CSV window, but first-impression day cannot be dated. Both 2026-11-20 posts already show impressions on 2026-11-26, the first CSV day (6 days after their date; earlier days are not in the CSVs). Both are `Submitted and indexed` per URL Inspection (last crawl 2026-11-24 and 2026-11-25). Evidence: seo/metrics 2026-11-26..12-04 (9 days), gsc inspect 2026-12-07.
+- 2026-12-07: position, not CTR, is the bottleneck. 0 clicks on 139 impressions across all paths; the two pages with >=20 impressions sit at avg position 52.4 (audit post, 50 impr) and 43.4 (cache-triggers post, 28 impr). Evidence: seo/metrics 2026-11-26..12-04 (9 days). Title/description rewrites cannot help until a page ranks in the top 20.
