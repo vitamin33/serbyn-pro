@@ -47,7 +47,7 @@ Adding a "now check your answer" turn to a coding model cost 1.64 times the base
 
 The model is `deepseek-v4-flash`. Every record in the experiment stores per-call token counts: input, output, cache hits, and reasoning tokens, which DeepSeek bills as output but never shows you. That last category is the story. Across the baseline arm, more than nine in every ten output tokens were reasoning: 146,071 of 150,465. One CSV parsing task spent 30,579 tokens thinking and 294 writing code. You are paying for deliberation. The text is a rounding error.
 
-The self-check adds a second call that re-sends the task, the answer, and a verification instruction. Cache hits make the re-sent prompt cheap. The reasoning is not cached. Caching makes the repeated prompt cheap and does nothing for the thinking, so the model redoes all of it on the second call. Cache hits are not free to lose, though: when a long session's cache expires, the whole prompt is written again at the cache-write rate, which I measured on my own Claude Code requests in [24% of my Claude Code spend was prompt-cache rebuilds](/blog/claude-code-prompt-cache-rebuild-cost). The verification calls alone cost $0.0996, which is 30% of the self-check arm's total.
+The self-check adds a second call that re-sends the task, the answer, and a verification instruction. Cache hits make the re-sent prompt cheap. The reasoning is not cached. Caching makes the repeated prompt cheap and does nothing for the thinking, so the model redoes all of it on the second call. The verification calls alone cost $0.0996, which is 30% of the self-check arm's total.
 
 ## What the Second Call Bought
 
@@ -77,7 +77,7 @@ In a real pipeline a false alarm costs more than tokens. It is a correct change 
 
 ## What This Does Not Show
 
-One model, one provider's pricing. The 1.64x is a property of this tariff, where cached input is cheap and reasoning is billed as output. I did not test a provider without prompt caching. I have no number for how much higher the multiplier would go, only that cheap cache hits are doing real work to hold this one at 1.64x.
+One model, one provider's pricing. The 1.64x is a property of this tariff, where cached input is cheap and reasoning is billed as output. I did not test a provider without prompt caching. I have no number for how much higher the multiplier would go, only that cheap cache hits are doing real work to hold this one at 1.64x. Cache hits are only cheap while the cache lives. What it costs when it expires, on my own Claude Code sessions, is in [24% of my Claude Code spend was prompt-cache rebuilds](/blog/claude-code-prompt-cache-rebuild-cost).
 
 Small tasks, low error rate. This experiment has no data on tasks the model often gets wrong. The arithmetic says a review step needs errors to catch to earn its cost. Whether it pays for itself at a 30% first-try error rate is a prediction from that arithmetic, and I have not measured it. This post argues for measuring before buying review.
 
