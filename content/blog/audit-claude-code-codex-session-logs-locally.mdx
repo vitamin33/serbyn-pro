@@ -18,7 +18,7 @@ author: Vitalii Serbyn
 featured: false
 ---
 
-To see Codex logs, open `~/.codex/sessions`. Finished sessions can also sit in `~/.codex/archived_sessions`. Claude Code writes its session logs to `~/.claude/projects`. They hold every tool call the agent made, so you can check, after the fact, what the agent ran before it said "done". I wrote a script that reads both folders and prints one block of counts. It needs Python 3.9 and nothing else, makes no network calls, and two months of history take under a minute. The block is the only output, and it is safe to share: counts and short hashes of project folders, no prompt, no reply, no command, no file name.
+To see Codex logs, open `~/.codex/sessions`. Archived sessions sit in `~/.codex/archived_sessions`. Claude Code writes its session logs to `~/.claude/projects`. They hold every tool call the agent made, so you can check, after the fact, what the agent ran before it said "done". I wrote a script that reads both folders and prints one block of counts. It needs Python 3.9 and nothing else, makes no network calls, and two months of history take under a minute. The block is the only output, and it is safe to share: counts and short hashes of project folders, no prompt, no reply, no command, no file name.
 
 ## How to see Codex logs
 
