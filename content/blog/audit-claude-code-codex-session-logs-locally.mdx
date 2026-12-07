@@ -1,10 +1,13 @@
 ---
-title: 'How to audit your own Claude Code and Codex session logs, locally, in one command'
+title: 'How to see Codex logs and Claude Code session logs, and audit them locally in one command'
 slug: audit-claude-code-codex-session-logs-locally
-metaTitle: 'Audit Claude Code and Codex session logs locally'
-description: 'Claude Code and Codex keep a log of every session on your laptop. One script reads them and prints counts: how often the agent said "done" with a test run behind it, and how often without. Nothing is uploaded.'
+metaTitle: 'How to see Codex logs and Claude Code logs locally'
+description: 'Where Codex and Claude Code keep their session logs on your laptop, and a one-command local audit that counts how often the agent said "done" with and without a test run.'
 date: '2026-10-25'
+updated: '2026-12-07'
 keywords:
+  - how to see codex logs
+  - codex logs
   - claude code session logs
   - claude code analytics
   - audit ai coding agent sessions
@@ -15,9 +18,17 @@ author: Vitalii Serbyn
 featured: false
 ---
 
-Claude Code writes a log of every session to `~/.claude/projects`, and Codex writes one to `~/.codex/sessions`. They hold every tool call the agent made, so you can check, after the fact, what the agent ran before it said "done". I wrote a script that reads both folders and prints one block of counts. It needs Python 3.9 and nothing else, makes no network calls, and two months of history take under a minute. The block is the only output, and it is safe to share: counts and short hashes of project folders, no prompt, no reply, no command, no file name.
+To see Codex logs, open `~/.codex/sessions`. Archived sessions sit in `~/.codex/archived_sessions`. Claude Code writes its session logs to `~/.claude/projects`. They hold every tool call the agent made, so you can check, after the fact, what the agent ran before it said "done". I wrote a script that reads both folders and prints one block of counts. It needs Python 3.9 and nothing else, makes no network calls, and two months of history take under a minute. The block is the only output, and it is safe to share: counts and short hashes of project folders, no prompt, no reply, no command, no file name.
 
-## Running it
+## How to see Codex logs
+
+Each Codex session is a `.jsonl` file, one JSON event per line, in folders under `~/.codex/sessions` and `~/.codex/archived_sessions`. My script finds them with a recursive search for `*.jsonl` in both folders (`analysis/backfill_codex.py`, lines 31 and 167). Open one in any text editor, or run `head -n 5` on it.
+
+Three event types matter if you read the file yourself. `session_meta` comes first and carries the working folder. `task_started` marks the start of a turn, and `task_complete` marks its end and holds the agent's last message. Shell commands appear as `custom_tool_call` events named `exec`, and the matching `custom_tool_call_output` event holds the result, joined to the call by `call_id` (same file, lines 60 to 86). I only read these fields from my own sessions on one version of Codex, so the format may change. I did not compare it with the official docs.
+
+Claude Code is simpler. One folder per project under `~/.claude/projects`, and one `.jsonl` file per session (`analysis/backfill.py`, lines 30 and 247).
+
+## Running the audit
 
 ```
 git clone https://github.com/vitamin33/proof-of-green
@@ -60,10 +71,10 @@ It does not judge test quality. A weak suite that passes counts as a pass. It mi
 
 ## FAQ
 
-**Where does Claude Code store session logs?** In `~/.claude/projects`, one folder per project and one JSONL file per session. Codex stores its sessions under `~/.codex/sessions`, by date. Both hold every tool call with its input and output, which is what the audit reads.
+**Where does Claude Code store session logs?** In `~/.claude/projects`, one folder per project and one JSONL file per session. Codex stores its sessions under `~/.codex/sessions`, and archived ones under `~/.codex/archived_sessions`. Both hold every tool call with its input and output, which is what the audit reads.
 
 **Does the audit send anything anywhere?** No. The script makes no network calls, and the printed block holds counts and 6-character hashes of project folders only. If you send me the block, that is the whole of what leaves your machine.
 
 **Can I run it with only one of the two agents installed?** Yes. The script runs both parsers and prints "no data" for the row whose folder is missing. The totals then cover the agent you have.
 
-The numbers above and how the hand checks were done are in [the proof-of-green post](/blog/proof-of-green-checks-every-done). If you lead a team on coding agents and want a one-page read of your developers' blocks, the offer is at [/audit](/audit).
+The numbers above and how the hand checks were done are in [the proof-of-green post](/blog/proof-of-green-checks-every-done). For what a Codex hook receives while a session runs, see [does Codex CLI have hooks](/blog/does-codex-cli-have-hooks). For the meaning of a "done" with no test behind it, see [what is a false green](/blog/what-is-a-false-green-ai-coding-agent). If you lead a team on coding agents and want a one-page read of your developers' blocks, the offer is at [/audit](/audit).
