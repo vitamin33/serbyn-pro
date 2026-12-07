@@ -21,7 +21,7 @@ If Claude Code tells you the prompt cache has likely expired and your next messa
 
 ## What "the prompt cache has likely expired, so your next message will re-cache" means
 
-Claude Code sends the whole conversation with every request. The cache lets the API read most of it at a small part of the normal price. When the cached entry is gone, the next request has to write the conversation into the cache again. That is a rebuild. In my logs the average rebuild after an hour away wrote 343k tokens. In my status line, the [claude-code-statusline repository](https://github.com/vitamin33/claude-code-statusline), the write costs 2 times the normal input price for the one-hour cache and 1.25 times for the five-minute one (README of that repository).
+Claude Code sends the whole conversation with every request. The cache lets the API read most of it at a small part of the normal price. When the cached entry is gone, the next request has to write the conversation into the cache again. That is a rebuild. In my logs the average rebuild after an hour away wrote 343k tokens. The write costs 2 times the normal input price for the one-hour cache and 1.25 times for the five-minute one. These are the rates my status line uses, listed in the [claude-code-statusline README](https://github.com/vitamin33/claude-code-statusline).
 
 The cost of one rebuild depends on the size of your session. The cost over a month is in [24% of my Claude Code spend was prompt-cache rebuilds](/blog/claude-code-prompt-cache-rebuild-cost), where coming back after more than an hour was 69% of rebuild dollars.
 
