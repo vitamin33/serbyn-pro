@@ -15,7 +15,7 @@ Rules for rows:
   with no real grounding stays `needs-grounding` and is skipped.
 - No search volumes here unless they come from a tool output that is linked.
 
-Status values: `ready` · `needs-serp-check` · `needs-grounding` · `drafted (PR #n)` · `published (date)` · `dropped (reason)`
+Status values: `ready` · `needs-serp-check` · `needs-grounding` · `covered (slug, pos p)` · `drafted (PR #n)` · `published (date)` · `dropped (reason)`
 
 ## Next
 
