@@ -35,7 +35,7 @@ The status line guides at the top of the search results for this show the sessio
 
 ## Why the total is not enough
 
-A session total like `$294.66` in the README example does not say which messages made it. On my biggest sessions a single rebuild already cost $7 to $14. In the 53-day count the cache hit ratio was 97.5%, so the cache was working. The cost was in the other 2.5% of requests, the ones that had to write the whole conversation again.
+A session total like `$294.66` in the README example does not say which messages made it. Near 700k tokens of context, one rebuild costs $7 to $14. In the 53-day count the cache hit ratio was 97.5%, so the cache was working. The cost was in the other 2.5% of requests, the ones that had to write the whole conversation again.
 
 The biggest single cause was leaving a session of 400k tokens or more idle for over an hour and then sending one more message. That was 57% of rebuild dollars. The method and the full tables are in the repository's [cache economics write-up](https://github.com/vitamin33/claude-code-statusline/blob/main/docs/cache-economics.md). I also wrote up a second count of 30 days and a correction to the first in [24% of my Claude Code spend was prompt-cache rebuilds](/blog/claude-code-prompt-cache-rebuild-cost).
 
