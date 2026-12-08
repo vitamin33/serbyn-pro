@@ -12,3 +12,4 @@ task = setup · metrics · draft · refresh · weekly · monthly. result = ok ·
 2026-12-07 06:05 UTC | refresh | ok | https://github.com/vitamin33/serbyn-pro/pull/27 (draft row 2 switched to refresh: audit post at pos 8)
 2026-12-07 07:40 UTC | weekly | ok | hold at 2-3/week, https://github.com/vitamin33/serbyn-pro/pull/28
 2026-12-08 05:02 UTC | metrics | ok | 2026-12-05.csv 5 rows
+2026-12-08 06:12 UTC | draft | ok | https://github.com/vitamin33/serbyn-pro/pull/30 (row 4 dropped on SERP)
