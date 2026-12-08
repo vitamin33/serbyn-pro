@@ -31,11 +31,11 @@ In 53 days of my own Claude Code transcripts, 1,119 prompt-cache rebuilds cost $
 
 A Claude Code status line is a script. Claude Code pipes a JSON object to it on every refresh and shows whatever the script prints. The fields are listed in the [official status line documentation](https://code.claude.com/docs/en/statusline). The ones my script reads include `cost`, `context_window`, `rate_limits` and `prompt_cache`, which carries the warm or cold state, the time to live and the number of tokens a rebuild would write.
 
-Most status lines I found while checking this show the session cost and stop there. That number is useful, and the repository shows it too. The README labels it as the session cost at API list price, meaning what the same traffic would cost without a subscription. I am on a subscription, so none of it was billed to me. It is a measure of load.
+The status line guides at the top of the search results for this show the session cost. That number is useful, and my script shows it too. The README labels it as the session cost at API list price, meaning what the same traffic would cost without a subscription. I am on a subscription, so none of it was billed to me. It is a measure of load.
 
 ## Why the total is not enough
 
-A session that costs $300 in total tells you nothing about the one message that cost $7 of it. In my 53-day count the cache hit ratio was 97.5%, so the cache was working. The cost was in the other 2.5% of requests, the ones that had to write the whole conversation again.
+A session total like `$294.66` in the README example does not say which messages made it. On my biggest sessions a single rebuild already cost $7 to $14. In the 53-day count the cache hit ratio was 97.5%, so the cache was working. The cost was in the other 2.5% of requests, the ones that had to write the whole conversation again.
 
 The biggest single cause was leaving a session of 400k tokens or more idle for over an hour and then sending one more message. That was 57% of rebuild dollars. The method and the full tables are in the repository's [cache economics write-up](https://github.com/vitamin33/claude-code-statusline/blob/main/docs/cache-economics.md). I also wrote up a second count of 30 days and a correction to the first in [24% of my Claude Code spend was prompt-cache rebuilds](/blog/claude-code-prompt-cache-rebuild-cost).
 
@@ -55,7 +55,7 @@ The biggest single cause was leaving a session of 400k tokens or more idle for o
 
 ## What the cost fields are, and are not
 
-All cost fields are list price. The rates sit in one place in `analyze_cache.py`, the `PRICES` table, and the latest commit updates it to the rates of 2026-12-01. When prices change, that table is the one thing to edit.
+All cost fields are list price. The rates sit in one place in `analyze_cache.py`, the `PRICES` table, and commit `7c5c85f` updated it to the list rates of 2026-12-01. When prices change, that table is the one thing to edit.
 
 The cold-cache price is an estimate from the token count Claude Code reports and the write rate. I did not compare it against an invoice, because I am on a subscription.
 
