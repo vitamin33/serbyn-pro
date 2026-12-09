@@ -14,3 +14,4 @@ task = setup · metrics · draft · refresh · weekly · monthly · distribute. 
 2026-12-08 05:02 UTC | metrics | ok | 2026-12-05.csv 5 rows
 2026-12-08 06:12 UTC | draft | ok | https://github.com/vitamin33/serbyn-pro/pull/30 (row 4 dropped on SERP)
 2026-12-09 05:01 UTC | metrics | ok | 2026-12-06.csv 3 rows
+2026-12-09 06:20 UTC | draft | ok | https://github.com/vitamin33/serbyn-pro/pull/33
