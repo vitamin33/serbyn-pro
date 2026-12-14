@@ -6,10 +6,12 @@ Run every command from the project root.
 
 Today site signups go to a Resend audience and the newsletter is sent from beehiiv.
 
-1. beehiiv → Settings → API → create an API key. Copy it.
-2. Same screen: copy the publication id (starts with `pub_`).
-3. Run `bash ops/funnel/add_beehiiv_env.sh` and paste both when asked. The script
-   checks the key against beehiiv before it saves anything.
+1. beehiiv → Settings → API → create an API key.
+2. Same screen: note the publication id (starts with `pub_`).
+3. Copy the API key to the clipboard, then run
+   `bash ops/funnel/add_beehiiv_env.sh pub_xxxxxxxx` with your id. The key is
+   read from the clipboard. Both values are checked against beehiiv before
+   anything is saved.
 4. Redeploy production.
 5. Test: subscribe on /writing with a second address and look for it in beehiiv.
 
