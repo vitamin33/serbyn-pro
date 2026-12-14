@@ -347,7 +347,7 @@ export function SiteHeader({
           <ReadingProgress minutes={reading.minutes} />
           <BookingCta
             location="sidebar"
-            label="Contact"
+            label="Book a call"
             size="sm"
             arrow={false}
           />
@@ -420,7 +420,7 @@ export function SiteHeader({
           </button>
           <BookingCta
             location="sidebar"
-            label="Contact"
+            label="Book a call"
             size="sm"
             arrow={false}
           />
@@ -446,7 +446,11 @@ export function SiteHeader({
             ))}
             <div className="ds-mnav-tools">
               <ThemeSwitch size="lg" system={false} />
-              <BookingCta location="sidebar" label="Contact" arrow={false} />
+              <BookingCta
+                location="sidebar"
+                label="Book a call"
+                arrow={false}
+              />
             </div>
             <p className="ds-note" style={{ marginTop: 28, fontSize: 12 }}>
               {CONTACT.email} · Remote from {CONTACT.location}

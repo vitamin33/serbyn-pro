@@ -1,4 +1,10 @@
-import { OFFERS, ADVISORY, UPSELL, CONTACT } from '@/lib/facts';
+import {
+  ALL_OFFERS,
+  ADVISORY,
+  UPSELL,
+  ENTRY_UPSELL,
+  CONTACT,
+} from '@/lib/facts';
 import { siteConfig } from '@/lib/seo';
 import { getAllBlogPosts } from '@/lib/blog-posts';
 import { getAllCaseStudies } from '@/lib/case-studies';
@@ -10,7 +16,7 @@ export const dynamic = 'force-static';
 
 export function GET() {
   const url = siteConfig.url;
-  const offerLines = OFFERS.map(
+  const offerLines = ALL_OFFERS.map(
     o => `- [${o.name}](${url}${o.href}): ${o.price}, ${o.terms}. ${o.summary}`
   ).join('\n');
   const oneLine = (t: string) => t.replace(/\s+/g, ' ').trim();
@@ -37,6 +43,7 @@ export function GET() {
 ${offerLines}
 - ${ADVISORY.name}: ${ADVISORY.price}, ${ADVISORY.terms}. ${ADVISORY.summary}
 - ${UPSELL}
+- ${ENTRY_UPSELL}
 
 ## Canonical facts
 - Ascend: multi-agent orchestration daemon I designed and built — 27 agents (18 mature), 1,178 automated tests, trust-tiered L0–L4 execution.
@@ -47,6 +54,7 @@ ${offerLines}
 ## Pages
 - [Audit](${url}/audit): the agent reliability audit and how it works
 - [Work](${url}/work): case studies
+- [Tools](${url}/tools): free Claude Code and Codex tools that run locally
 - [Writing](${url}/writing): all posts, RSS at ${url}/feed.xml
 
 ## Case studies

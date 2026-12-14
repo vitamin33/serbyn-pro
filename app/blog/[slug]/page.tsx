@@ -7,6 +7,7 @@ import {
   getBlogPostBySlug,
   getDraftSlugs,
   getRelatedPosts,
+  isCodingAgentPost,
   isCostPost,
   isoDate,
 } from '@/lib/blog-posts';
@@ -70,7 +71,12 @@ export default async function BlogPostPage({ params }: PageProps) {
   const otherPosts = getRelatedPosts(post);
   const offer = isCostPost(post)
     ? { href: '/llm-cost-teardown', label: 'or see the LLM cost teardown' }
-    : { href: '/audit', label: 'or see the audit this method comes from' };
+    : isCodingAgentPost(post)
+      ? {
+          href: '/session-log-review',
+          label: 'or get the same counts for your team',
+        }
+      : { href: '/audit', label: 'or see the audit this method comes from' };
 
   const jsonLd = {
     '@context': 'https://schema.org',

@@ -1,4 +1,4 @@
-import { CONTACT, OFFERS } from '@/lib/facts';
+import { ALL_OFFERS, CONTACT } from '@/lib/facts';
 
 // Navigation model shared by the header, the mobile menu, the footer and the
 // command palette. Labels and routes are the site's current ones; "Work" is in
@@ -8,13 +8,15 @@ const DURATION: Record<string, string> = {
   audit: '2 wks',
   'llm-cost-teardown': '1 wk',
   fractional: 'retainer',
+  'session-log-review': '1 wk',
 };
 
 const SHORT_NAME: Record<string, string> = {
   audit: 'Production-Readiness Audit',
+  'session-log-review': 'Team Session Log Review',
 };
 
-export const NAV_OFFERS = OFFERS.map(o => ({
+export const NAV_OFFERS = ALL_OFFERS.map(o => ({
   href: o.href,
   label: SHORT_NAME[o.id] ?? o.name,
   hint: DURATION[o.id] ?? '',
@@ -22,6 +24,7 @@ export const NAV_OFFERS = OFFERS.map(o => ({
 
 export const NAV_SITE = [
   { href: '/work', label: 'Work' },
+  { href: '/tools', label: 'Tools' },
   { href: '/writing', label: 'Writing' },
   { href: '/about', label: 'About' },
 ] as const;
@@ -36,7 +39,7 @@ export interface PaletteItem {
 
 /** Static part of the palette; posts are appended by the caller. */
 export const PALETTE_BASE: PaletteItem[] = [
-  ...OFFERS.map(o => ({
+  ...ALL_OFFERS.map(o => ({
     kind: 'Offer' as const,
     label: o.name,
     hint: o.href,
@@ -44,6 +47,7 @@ export const PALETTE_BASE: PaletteItem[] = [
   })),
   { kind: 'Page', label: 'Work — case studies', hint: '/work', href: '/work' },
   { kind: 'Page', label: 'Writing', hint: '/writing', href: '/writing' },
+  { kind: 'Page', label: 'Free tools', hint: '/tools', href: '/tools' },
   { kind: 'Page', label: 'About', hint: '/about', href: '/about' },
   {
     kind: 'Page',

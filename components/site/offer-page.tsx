@@ -10,7 +10,7 @@ import {
   TimelineBar,
 } from '@/components/ds';
 import { BookingCta, EmailCta } from '@/components/ds/cta';
-import { OFFERS, TRUST_CHIPS } from '@/lib/facts';
+import { ALL_OFFERS, TRUST_CHIPS } from '@/lib/facts';
 import { generateServiceSchema, generateFaqSchema } from '@/lib/seo';
 import { slugify } from '@/lib/toc';
 import type { OfferPageContent } from '@/lib/offer-content';
@@ -37,7 +37,7 @@ export function OfferPage({
   extra?: React.ReactNode;
   after?: React.ReactNode;
 }) {
-  const offer = OFFERS.find(o => o.id === content.offerId)!;
+  const offer = ALL_OFFERS.find(o => o.id === content.offerId)!;
   const serviceSchema = generateServiceSchema(content.offerId);
   const faqSchema = generateFaqSchema(content.faq);
   const loc = (where: string) => `offer_${content.offerId}_${where}`;

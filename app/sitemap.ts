@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // timestamp every build is meaningless freshness noise (F24). Bump when static
   // content materially changes (mirrors lib/facts UPDATED). Posts use their own
   // dates below.
-  const siteUpdated = '2026-11-20';
+  const siteUpdated = '2026-12-14';
 
   const caseStudies = getAllCaseStudies();
   const caseStudyRoutes = caseStudies.map(study => ({
@@ -53,6 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
     },
     {
+      url: `${baseUrl}/session-log-review`,
+      lastModified: siteUpdated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/work`,
       lastModified: siteUpdated,
       changeFrequency: 'weekly' as const,
@@ -72,6 +78,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/about`,
+      lastModified: siteUpdated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/tools`,
+      lastModified: siteUpdated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/tools/proof-of-green`,
+      lastModified: siteUpdated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/tools/claude-code-stop-hook-test-check`,
+      lastModified: siteUpdated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/tools/claude-code-codex-session-log-audit`,
+      lastModified: siteUpdated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/tools/claude-code-statusline`,
+      lastModified: siteUpdated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/tools/agent-done-scorecard`,
       lastModified: siteUpdated,
       changeFrequency: 'monthly' as const,
       priority: 0.8,

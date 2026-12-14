@@ -22,8 +22,8 @@ export const CONTACT = {
   location: 'Kyiv, Ukraine',
 } as const;
 
-// Freshness cue — bump when content is materially refreshed. Today: 2026-07.
-export const UPDATED = 'July 2026';
+// Freshness cue — bump when content is materially refreshed. Today: 2026-12.
+export const UPDATED = 'December 2026';
 
 // Proof-of-method artifacts (home §04). GATED: a card renders only when its
 // artifact is real. The sample report is a build-time file check for
@@ -173,6 +173,79 @@ export const OFFERS: Offer[] = [
     href: '/fractional',
   },
 ];
+
+// Entry offers: small fixed-price steps below the three main offers. Kept out of
+// OFFERS so the home "Fixed-scope offers" row and its tests stay at three; the
+// nav, footer, llms.txt and the offer template read both lists.
+// PRICE: a starting value chosen on 2026-12-14, not tested with buyers. Change
+// it here and it changes everywhere.
+export const ENTRY_OFFERS: Offer[] = [
+  {
+    id: 'session-log-review',
+    name: 'Team Session Log Review',
+    price: '$300',
+    terms: 'flat · about 1 week · up to 10 developers',
+    summary:
+      'Each developer runs one local command on their Claude Code and Codex history. I read the counts for the team and send a one-page read, then walk you through it on a call.',
+    href: '/session-log-review',
+  },
+];
+
+export const ALL_OFFERS: Offer[] = [...OFFERS, ...ENTRY_OFFERS];
+
+// Credit wording for the entry offer (review → audit).
+export const ENTRY_UPSELL =
+  'Review fee credited against an audit started within 60 days.';
+
+// Paid kit. GATED: the page at /kit and every link to it render only when
+// `checkoutUrl` is set, the same rule as the sample report and the walkthrough.
+// Set it to the hosted checkout link (Lemon Squeezy, Polar or Stripe) once the
+// kit archive exists. `contents` must list only files that are in the archive.
+export const KIT: {
+  name: string;
+  price: string;
+  checkoutUrl: string | undefined;
+  summary: string;
+  contents: { title: string; detail: string }[];
+} = {
+  name: 'Claude Code Reliability and Cost Kit',
+  price: '$39',
+  checkoutUrl: undefined, // [VS-TODO:kit-checkout]
+  summary:
+    'The hooks, status line and settings I run on my own machine, packed so a developer can set them up in one sitting.',
+  contents: [
+    {
+      title: 'Setup guide, as Markdown and PDF',
+      detail:
+        'One sitting, four steps: install proof-of-green, install the status line, run the session log audit once, run the cache analysis. It says how to read every line of the output, gives a short weekly routine, lists what none of this catches and shows how to uninstall.',
+    },
+    {
+      title: 'One-page checklist',
+      detail:
+        'A tick list that follows the guide step by step, so you can see where you stopped.',
+    },
+    {
+      title: 'proof-of-green docs and audit scripts',
+      detail:
+        'The README, the install notes and the audit notes, plus the session log audit script with the code it calls. The plugin itself installs from its marketplace with two commands in the guide.',
+    },
+    {
+      title: 'The status line and the cache analysis script',
+      detail:
+        'The status line scripts with their installer, the script that prices the cache rebuilds in your own Claude Code logs, and my write-up of what it showed on my logs.',
+    },
+    {
+      title: 'Settings snippets',
+      detail:
+        'The status line entries for settings.json, and the value that switches proof-of-green between observe and warn. Copied as the two repos show them.',
+    },
+    {
+      title: 'Licences and source commits',
+      detail:
+        'Each folder has the MIT licence file and a note naming the repo and the commit the files were copied from.',
+    },
+  ],
+};
 
 // Advisory is a lighter engagement without its own page (surfaced on /fractional).
 export const ADVISORY = {

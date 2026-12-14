@@ -278,3 +278,6 @@ dump.sql
 
 # Audit working artifacts (screenshots, harvest scripts) — kept on disk, not in VCS
 .fable_audit/
+
+# Paid kit archive (built by scripts/build-kit.mjs, must not be public)
+products/kit/dist/

@@ -1,0 +1,1 @@
+Copied from https://github.com/vitamin33/claude-code-statusline at commit 7c5c85f5d557ec9064a97fa9a66f70a6f8e6a4f7

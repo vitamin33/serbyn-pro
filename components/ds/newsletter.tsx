@@ -3,18 +3,14 @@
 import { useState } from 'react';
 import { track } from '@/lib/analytics';
 import { Eyebrow } from './primitives';
+import { NEWSLETTER } from '@/lib/newsletter-copy';
 
 // "False Green": the newsletter as a masthead (double rule, Newsreader italic
 // name). States: idle -> checking (a scan line runs under the field) ->
 // subscribed, or an error line in terracotta. Posts { email } to /api/subscribe
 // like the current signup.
 
-export const NEWSLETTER = {
-  name: 'False Green',
-  blurb:
-    'measured notes from running AI agent systems in production: what broke, what it cost, what the data showed. 1-2 emails a month.',
-  cadence: '1-2 emails a month',
-} as const;
+export { NEWSLETTER };
 
 type State = 'idle' | 'checking' | 'done' | 'error';
 
