@@ -26,3 +26,4 @@ task = setup · metrics · draft · refresh · weekly · monthly · distribute. 
 2026-12-14 05:02 UTC | metrics | ok | 2026-12-11.csv 5 rows
 2026-12-14 06:12 UTC | draft | skip | no ready rows in Next (rows 3 and 7 still needs-grounding, rest drafted or dropped); backlog needs a weekly refill (3rd day in a row)
 2026-12-14 07:11 UTC | weekly | fail | repo listing (gh api users/vitamin33/repos) returned HTTP 403 twice, so backlog refill, report and playbook not done; steps 1-6 done: hold 2-3/week (impr 297 for 12-05..12-11 vs 100 for 11-28..12-04, 7 CSV days each, but only 1 comparable week; both 11-20 posts indexed), https://github.com/vitamin33/serbyn-pro/pull/34
+2026-12-15 05:02 UTC | metrics | ok | 2026-12-12.csv 5 rows
