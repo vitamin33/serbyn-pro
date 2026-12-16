@@ -427,3 +427,46 @@
 .ds-tool-result:focus {
   outline: none;
 }
+
+/* topic hubs (/claude-code-cost, /ai-agent-reliability) */
+.ds-hub-byline {
+  margin: 0;
+  font: 400 12px/1.5 var(--mono);
+  color: var(--muted);
+}
+.ds-hub-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: hub;
+  border-top: 1px solid var(--line);
+}
+.ds-hub-item {
+  counter-increment: hub;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ds-hub-item::before {
+  content: counter(hub, decimal-leading-zero);
+  font: 400 12px/1.9 var(--mono);
+  color: var(--muted);
+}
+.ds-hub-item p {
+  margin: 0;
+}
+.ds-hub-item .ds-hub-learn {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.ds-hub-item .ds-link {
+  font-weight: 600;
+}
+.ds-hub-note {
+  margin: 0 0 20px;
+}
+.ds-hub-end {
+  margin-top: 64px;
+}

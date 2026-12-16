@@ -55,6 +55,8 @@ ${offerLines}
 - [Audit](${url}/audit): the agent reliability audit and how it works
 - [Work](${url}/work): case studies
 - [Tools](${url}/tools): free Claude Code and Codex tools that run locally
+- [Claude Code cost and the prompt cache](${url}/claude-code-cost): the posts and free tools on cache rebuilds and session cost
+- [Verifying what AI agents report as done](${url}/ai-agent-reliability): the posts and free tools on false greens, hooks and evals
 - [Writing](${url}/writing): all posts, RSS at ${url}/feed.xml
 
 ## Case studies

@@ -12,6 +12,7 @@ import {
   isoDate,
 } from '@/lib/blog-posts';
 import { createMetadata, siteConfig } from '@/lib/seo';
+import { hubForPost } from '@/lib/hubs';
 import { getAllCaseStudies } from '@/lib/case-studies';
 import { ContentEnhancers } from '@/components/blog/content-enhancers';
 import { EngagementTracker } from '@/components/blog/engagement-tracker';
@@ -69,6 +70,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     .slice(0, 3);
 
   const otherPosts = getRelatedPosts(post);
+  const hub = hubForPost(post.slug);
   const offer = isCostPost(post)
     ? { href: '/llm-cost-teardown', label: 'or see the LLM cost teardown' }
     : isCodingAgentPost(post)
@@ -154,6 +156,14 @@ export default async function BlogPostPage({ params }: PageProps) {
           <p className="ds-lede" style={{ color: 'var(--muted)' }}>
             {post.description}
           </p>
+          {hub && (
+            <p className="ds-mono" style={{ fontSize: 13, margin: 0 }}>
+              Part of:{' '}
+              <a className="ds-link" href={hub.href}>
+                {hub.shortTitle}
+              </a>
+            </p>
+          )}
           {post.keywords && post.keywords.length > 0 && (
             <div className="ds-post-tags">
               {post.keywords.map(kw => (

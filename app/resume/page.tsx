@@ -293,7 +293,9 @@ export default function ResumePage() {
 
         <section className="ds-resume-sec">
           <Eyebrow as="p">03 · Before AI · 2012 – 2024</Eyebrow>
-          <h2 className="ds-h2">Twelve years of production engineering</h2>
+          <h2 className="ds-h2">
+            Twelve years of production engineering before the AI work
+          </h2>
           {EARLIER.map(job => (
             <div key={job.dates + job.where} className="ds-resume-job">
               <p className="ds-resume-yr">{job.dates}</p>
