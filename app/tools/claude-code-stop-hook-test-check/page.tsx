@@ -172,8 +172,9 @@ export default function StopHookPage() {
             code and runs that were meant to fail.
           </li>
           <li>
-            Over two months of history, 56% of test runs printed in a form the
-            parser could not read. Those count as unknown, never as a pass.
+            Over two months of Claude Code history, 56% of test runs printed in
+            a form the parser could not read. Those count as unknown, never as a
+            pass.
           </li>
           <li>
             It does not judge test quality, and it cannot see checks done in CI

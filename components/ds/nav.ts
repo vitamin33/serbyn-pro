@@ -48,6 +48,18 @@ export const PALETTE_BASE: PaletteItem[] = [
   { kind: 'Page', label: 'Work — case studies', hint: '/work', href: '/work' },
   { kind: 'Page', label: 'Writing', hint: '/writing', href: '/writing' },
   { kind: 'Page', label: 'Free tools', hint: '/tools', href: '/tools' },
+  {
+    kind: 'Page',
+    label: 'Guide: Claude Code cost and the prompt cache',
+    hint: '/claude-code-cost',
+    href: '/claude-code-cost',
+  },
+  {
+    kind: 'Page',
+    label: 'Guide: verifying what AI agents report as done',
+    hint: '/ai-agent-reliability',
+    href: '/ai-agent-reliability',
+  },
   { kind: 'Page', label: 'About', hint: '/about', href: '/about' },
   {
     kind: 'Page',

@@ -1,6 +1,7 @@
 import { createMetadata, siteConfig } from '@/lib/seo';
 import { getAllBlogPosts, groupPostsByMonth } from '@/lib/blog-posts';
-import { Eyebrow, Masthead, PostWall } from '@/components/ds';
+import { Eyebrow, Masthead, PostWall, TextLink } from '@/components/ds';
+import { HUBS } from '@/lib/hubs';
 
 // /writing — the wall of exhibits (board "/writing"). Posts grouped by month;
 // each row shows the post's headline number from its `exhibit:` frontmatter.
@@ -31,7 +32,19 @@ export default function WritingPage() {
           </div>
           <Masthead location="writing_index" />
         </div>
-        <div style={{ marginTop: 56 }}>
+        <p
+          className="ds-mono"
+          style={{ fontSize: 13, margin: '40px 0 0', color: 'var(--muted)' }}
+        >
+          Browse by topic:{' '}
+          {HUBS.map((h, i) => (
+            <span key={h.slug}>
+              {i > 0 && ' · '}
+              <TextLink href={h.href}>{h.shortTitle}</TextLink>
+            </span>
+          ))}
+        </p>
+        <div style={{ marginTop: 40 }}>
           {groups.length === 0 ? (
             <p style={{ color: 'var(--muted)' }}>No posts published yet.</p>
           ) : (

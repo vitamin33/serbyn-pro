@@ -89,6 +89,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/claude-code-cost`,
+      lastModified: siteUpdated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/ai-agent-reliability`,
+      lastModified: siteUpdated,
+      changeFrequency: 'monthly' as const,
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/tools/proof-of-green`,
       lastModified: siteUpdated,
       changeFrequency: 'monthly' as const,

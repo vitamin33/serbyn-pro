@@ -10,6 +10,8 @@ const SITE_LINKS = [
   { href: '/work', label: 'Work' },
   { href: '/writing', label: 'Writing' },
   { href: '/tools', label: 'Free tools' },
+  { href: '/claude-code-cost', label: 'Claude Code cost guide' },
+  { href: '/ai-agent-reliability', label: 'Agent reliability guide' },
   { href: '/kit', label: 'Reliability and Cost Kit' },
   { href: '/newsletter?src=site', label: 'False Green newsletter' },
 ];

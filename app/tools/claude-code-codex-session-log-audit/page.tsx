@@ -176,10 +176,10 @@ export default function SessionLogAuditPage() {
             check or a new test written to fail first.
           </li>
           <li>
-            Output not parsed is how much the tool could not read. In my history
-            that was 60% of test runs. A run the parser cannot read counts as
-            unknown, never as a pass. This is the main reason the flags are so
-            often wrong.
+            Output not parsed is how much the tool could not read. In the block
+            above, which covers both agents, that was 60% of test runs. A run
+            the parser cannot read counts as unknown, never as a pass. This is
+            the main reason the flags are so often wrong.
           </li>
         </ul>
       </section>

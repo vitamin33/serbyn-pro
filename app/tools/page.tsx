@@ -77,9 +77,17 @@ export default function ToolsHubPage() {
           <h2 className="ds-h2">The numbers behind them</h2>
           <p>
             Each tool comes from a measurement I wrote up. The posts are on{' '}
-            <TextLink href="/writing">the writing page</TextLink>. If you lead a
-            team and want the same read on your developers&apos; sessions, I do
-            a paid{' '}
+            <TextLink href="/writing">the writing page</TextLink>, and I
+            collected them by subject in two guides:{' '}
+            <TextLink href="/claude-code-cost">
+              Claude Code cost and the prompt cache
+            </TextLink>{' '}
+            and{' '}
+            <TextLink href="/ai-agent-reliability">
+              verifying what AI agents report as done
+            </TextLink>
+            . If you lead a team and want the same read on your developers&apos;
+            sessions, I do a paid{' '}
             <TextLink href="/session-log-review">session log review</TextLink>,
             and the broader <TextLink href="/audit">audit</TextLink>.
           </p>

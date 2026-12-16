@@ -8,6 +8,8 @@ const PAGES = [
   '/llm-cost-teardown',
   '/fractional',
   '/writing',
+  '/claude-code-cost',
+  '/ai-agent-reliability',
   '/methodology',
   '/blog',
 ];
