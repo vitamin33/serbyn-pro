@@ -197,52 +197,70 @@ export const ALL_OFFERS: Offer[] = [...OFFERS, ...ENTRY_OFFERS];
 export const ENTRY_UPSELL =
   'Review fee credited against an audit started within 60 days.';
 
-// Paid kit. GATED: the page at /kit and every link to it render only when
-// `checkoutUrl` is set, the same rule as the sample report and the walkthrough.
-// Set it to the hosted checkout link (Lemon Squeezy, Polar or Stripe) once the
-// kit archive exists. `contents` must list only files that are in the archive.
+// Paid kit. /kit is always reachable so the payment provider can review it.
+// The buy button renders only when `salesOpen` is true. Flip it once Polar has
+// approved the account and a real $39 payment went through; until then the
+// page is noindex and says that sales are not open. `contents` must list only
+// what is in the archive (products/kit/manifest.txt).
 export const KIT: {
   name: string;
   price: string;
-  checkoutUrl: string | undefined;
+  checkoutUrl: string;
+  salesOpen: boolean;
+  demoHref: string;
+  refundDays: number;
   summary: string;
   contents: { title: string; detail: string }[];
 } = {
   name: 'Claude Code Reliability and Cost Kit',
   price: '$39',
-  checkoutUrl: undefined, // [VS-TODO:kit-checkout]
+  checkoutUrl:
+    'https://buy.polar.sh/polar_cl_RrAUCjiRX0HWmk4T4oljIZYLULoZbKMyVFDtc3bCM2d',
+  salesOpen: false,
+  demoHref: '/kit-demo.html',
+  refundDays: 14,
   summary:
-    'The hooks, status line and settings I run on my own machine, packed so a developer can set them up in one sitting.',
+    'One command checks 7 days of your local Claude Code and Codex sessions. You get a report in your browser that shows edits, test results and claims in order.',
   contents: [
     {
-      title: 'Setup guide, as Markdown and PDF',
+      title: 'The report you can click through',
       detail:
-        'One sitting, four steps: install proof-of-green, install the status line, run the session log audit once, run the cache analysis. It says how to read every line of the output, gives a short weekly routine, lists what none of this catches and shows how to uninstall.',
+        'Each flagged claim opens into its timeline: the edit, the test run and the claim, with the time of each. You mark a case as checked, expected or a false alarm, and filter to the open ones.',
     },
     {
-      title: 'One-page checklist',
+      title: 'A hint for each case',
       detail:
-        'A tick list that follows the guide step by step, so you can see where you stopped.',
+        'Every case says what to check before you merge, for example to run the tests again on the edited code.',
     },
     {
-      title: 'proof-of-green docs and audit scripts',
+      title: 'Test command profiles',
       detail:
-        'The README, the install notes and the audit notes, plus the session log audit script with the code it calls. The plugin itself installs from its marketplace with two commands in the guide.',
+        'A Python and a Next.js profile show the test commands that fit the project. The report never runs them.',
     },
     {
-      title: 'The status line and the cache analysis script',
+      title: 'Two periods side by side',
       detail:
-        'The status line scripts with their installer, the script that prices the cache rebuilds in your own Claude Code logs, and my write-up of what it showed on my logs.',
+        'A compare mode sets two neighbouring periods of the same length next to each other, so you can see if a change in how you work moved anything.',
     },
     {
-      title: 'Settings snippets',
+      title: 'Cache write estimates',
       detail:
-        'The status line entries for settings.json, and the value that switches proof-of-green between observe and warn. Copied as the two repos show them.',
+        'Large cache writes in Claude Code, grouped by likely cause and priced at standard API rates. An estimate, for Claude Code only.',
     },
     {
-      title: 'Licences and source commits',
+      title: 'Counts you can share',
       detail:
-        'Each folder has the MIT licence file and a note naming the repo and the commit the files were copied from.',
+        'An export with counts and estimates only, without the timelines, for when you want to show the numbers to someone.',
+    },
+    {
+      title: 'Setup check and undo',
+      detail:
+        'A guided setup for the optional status line, a check that the install is in order, and an uninstall that puts your previous status line back.',
+    },
+    {
+      title: 'Guide, demo and five examples',
+      detail:
+        'A PDF guide, a working demo on sample data and five cases to practise on before you read your own sessions.',
     },
   ],
 };

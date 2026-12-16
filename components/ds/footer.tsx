@@ -10,6 +10,7 @@ const SITE_LINKS = [
   { href: '/work', label: 'Work' },
   { href: '/writing', label: 'Writing' },
   { href: '/tools', label: 'Free tools' },
+  { href: '/kit', label: 'Reliability and Cost Kit' },
   { href: '/newsletter?src=site', label: 'False Green newsletter' },
 ];
 
@@ -88,6 +89,9 @@ export function SiteFooter({ variant }: { variant?: 'compact' }) {
             </TextLink>
             <TextLink href="/legal/terms" tone="muted">
               Terms of Service
+            </TextLink>
+            <TextLink href="/legal/refunds" tone="muted">
+              Refund Policy
             </TextLink>
             <span
               className="ds-mono"

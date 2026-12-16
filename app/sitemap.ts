@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // timestamp every build is meaningless freshness noise (F24). Bump when static
   // content materially changes (mirrors lib/facts UPDATED). Posts use their own
   // dates below.
-  const siteUpdated = '2026-12-14';
+  const siteUpdated = '2026-12-16';
 
   const caseStudies = getAllCaseStudies();
   const caseStudyRoutes = caseStudies.map(study => ({
@@ -134,6 +134,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogRoutes,
     {
       url: `${baseUrl}/legal/privacy`,
+      lastModified: siteUpdated,
+      changeFrequency: 'yearly' as const,
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/legal/refunds`,
       lastModified: siteUpdated,
       changeFrequency: 'yearly' as const,
       priority: 0.3,

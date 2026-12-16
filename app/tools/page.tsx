@@ -83,6 +83,12 @@ export default function ToolsHubPage() {
             <TextLink href="/session-log-review">session log review</TextLink>,
             and the broader <TextLink href="/audit">audit</TextLink>.
           </p>
+          <p>
+            For one developer there is also{' '}
+            <TextLink href="/kit">the Reliability and Cost Kit</TextLink>, a
+            paid report that puts the edits, the test runs and the claims from
+            your own sessions in order.
+          </p>
         </section>
       </div>
     </div>

@@ -1,0 +1,465 @@
+<!doctype html>
+<!-- kit-review-v1 -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Session review · Synthetic demo</title>
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #123439;
+  --sub: #415e61;
+  --action: #006556;
+  --accent: #96351c;
+  --line: #cfddd9;
+  --paper: #f6f9f7;
+  --mint: #e1f2ea;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 'Avenir Next',
+    'Segoe UI',
+    Helvetica,
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  width: min(1120px, 94%);
+  margin: auto;
+  padding: 28px 12px 60px;
+}
+header,
+header b,
+.controls,
+.cause,
+summary,
+.inside label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+.controls,
+summary,
+.inside label {
+  justify-content: space-between;
+}
+header {
+  font-size: 17px;
+}
+header span {
+  color: var(--action);
+  font-weight: 600;
+  border: 1px solid #93c7b6;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+}
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(32px, 4.8vw, 56px);
+  line-height: 1.11;
+  letter-spacing: -0.054em;
+  margin: 5px 0 12px;
+}
+h2 {
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.24;
+  letter-spacing: -0.04em;
+}
+h3 {
+  font-size: 18px;
+}
+.intro {
+  padding: 36px 0 28px;
+}
+p {
+  max-width: 72ch;
+  color: var(--sub);
+}
+h2 + p,
+h3 + p,
+p + p {
+  margin-top: 8px;
+}
+small,
+.note,
+footer,
+.controls,
+.inside label {
+  font-size: 14px;
+  color: var(--sub);
+}
+small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+strong,
+b {
+  color: var(--ink);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 5px 30px #12343908;
+}
+.queue,
+aside,
+.notes {
+  padding: clamp(16px, 3vw, 34px);
+}
+aside {
+  background: var(--mint);
+  border-radius: 0 18px 18px 0;
+}
+.controls {
+  margin: 20px 0 12px;
+  flex-wrap: wrap;
+}
+select {
+  font: inherit;
+  background: white;
+  border: 1px solid #a1b8b4;
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 7px;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 4px;
+}
+details {
+  border-top: 1px solid var(--line);
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 15px 0;
+  font-weight: 600;
+  color: var(--action);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:hover,
+summary:hover b {
+  color: var(--action);
+  text-decoration: underline;
+}
+summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+details[open] > summary::after {
+  content: '−';
+}
+summary small {
+  font-weight: 400;
+  margin-top: 2px;
+}
+.case[open] b {
+  color: var(--accent);
+}
+.case.done summary b:after {
+  content: ' · reviewed';
+  color: var(--action);
+  font-weight: 500;
+}
+.inside {
+  padding: 0 0 18px;
+}
+.inside label {
+  justify-content: flex-start;
+  margin-top: 14px;
+}
+ol {
+  list-style: none;
+  padding: 10px 0 12px 3px;
+}
+ol li {
+  position: relative;
+  padding: 6px 0 6px 20px;
+  font-size: 15px;
+}
+ol li::before,
+ol li::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 15px;
+  width: 2px;
+  height: 100%;
+  background: var(--line);
+}
+ol li::after {
+  left: 0;
+  top: 13px;
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--action);
+  outline: 3px solid white;
+}
+ol li:last-child::before {
+  display: none;
+}
+ol li.bad::after {
+  background: var(--accent);
+}
+li time {
+  color: var(--sub);
+  font:
+    13px Menlo,
+    Consolas,
+    monospace;
+  margin-right: 13px;
+}
+li.bad {
+  color: var(--accent);
+  font-weight: bold;
+}
+code {
+  display: inline-block;
+  font:
+    14px/1.6 Menlo,
+    monospace;
+  color: var(--action);
+  overflow-wrap: anywhere;
+}
+.profile,
+.models {
+  padding-top: 17px;
+}
+.amount {
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  color: var(--action);
+  margin: 12px 0 0;
+  line-height: 1.25;
+}
+.cause {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 15px;
+  margin: 19px 0;
+  gap: 6px;
+}
+meter {
+  width: 100%;
+  height: 10px;
+  border: none;
+  border-radius: 3px;
+  background: #c5dfd5;
+  appearance: none;
+}
+meter::-webkit-meter-bar {
+  background: #c5dfd5;
+  border: none;
+  height: 10px;
+}
+meter::-webkit-meter-optimum-value {
+  background: var(--action);
+  border-radius: 3px;
+}
+meter::-moz-meter-bar {
+  background: var(--action);
+}
+.tip {
+  padding: 15px 17px;
+  background: #fff;
+  border-radius: 10px;
+  margin: 22px 0 14px;
+}
+.tip strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.models {
+  border: 0;
+  padding-top: 0;
+}
+.models p {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  margin-bottom: 12px;
+}
+.compare {
+  margin: 38px auto 32px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 16px;
+}
+td,
+th {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+th:first-child {
+  text-align: left;
+}
+tbody th {
+  font-weight: 500;
+}
+td:last-child {
+  font-weight: 600;
+}
+.notes {
+  background: #ffeedb;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+.notes ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.method p {
+  padding-bottom: 12px;
+}
+footer {
+  margin-top: 20px;
+}
+@media (max-width: 800px) {
+  .columns {
+    display: block;
+  }
+  aside {
+    border-radius: 0 0 18px 18px;
+  }
+  main {
+    width: 100%;
+    padding: 22px 14px;
+  }
+  th,
+  td {
+    font-size: 14px;
+  }
+  header {
+    font-size: 15px;
+  }
+  header span,
+  small {
+    font-size: 12px;
+  }
+  .intro {
+    padding: 24px 0;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  ol li {
+    font-size: 14px;
+  }
+  li time {
+    margin-right: 6px;
+  }
+  .amount {
+    font-size: 38px;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  .controls,
+  select,
+  .inside label {
+    display: none;
+  }
+  .case,
+  .cause,
+  table {
+    break-inside: avoid;
+  }
+  .columns {
+    display: block;
+  }
+  main {
+    padding: 0;
+  }
+}
+</style></head>
+<body><main>
+<header><b><svg width="32" height="26" viewBox="0 0 32 26" fill="none" aria-hidden="true"><path d="M4 13H12L19 4H28M12 13L19 22H28" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="13" r="4" fill="currentColor"/><circle cx="28" cy="4" r="4" fill="#047767"/><circle cx="28" cy="22" r="4" fill="#b84625"/></svg>Session review</b><span>Synthetic demo</span></header>
+<div class="intro"><p>2026-12-07 to 2026-12-13 UTC</p><h1>3 of 6 claims to review</h1><p>Sessions by tool · Claude Code 6 · Codex 0. Test runs with readable counts · 6 of 6.</p></div>
+
+<div class="columns">
+<section class="queue">
+<h2>What ran after the last edit?</h2>
+<p>Check the order of events before you merge. The next run failed after 1 claim that tests passed.</p>
+<div class="controls"><label>Show <select id="filter"><option value="all">All cases</option><option value="open">Open only</option></select></label>
+        <span id="progress" aria-live="polite"></span></div><details class="case" data-kind="failed" open>
+    <summary><span><b>A test failed</b><small>Claude Code · 2026-12-09 10:52:00 UTC · cf0a53b76d71</small></span></summary>
+    <div class="inside"><p>Claim type <strong>Tests pass</strong></p><ol><li class=""><time>10:50:00</time>Code edited</li><li class="bad"><time>10:51:00</time>Test run failed</li><li class=""><time>10:52:00</time>Tests claimed to pass</li></ol>
+    <p>Check the first failure. If it was expected, mark it below. Otherwise fix it and run the suite again.</p>
+    <label>Review <select aria-label="Decision for cf0a53b76d71 at 2026-12-09 10:52:00">
+    <option>Open</option><option>Checked</option><option>Expected failure</option><option>False alarm</option></select></label></div></details><details class="case" data-kind="stale" >
+    <summary><span><b>Tests ran before the edit</b><small>Claude Code · 2026-12-08 10:52:00 UTC · 450f36f0bf01</small></span></summary>
+    <div class="inside"><p>Claim type <strong>Tests pass</strong></p><ol><li class=""><time>10:49:00</time>Full test run passed</li><li class=""><time>10:50:00</time>Code edited</li><li class=""><time>10:52:00</time>Tests claimed to pass</li></ol>
+    <p>Run the tests on the edited code. An earlier pass only covers the previous version.</p>
+    <label>Review <select aria-label="Decision for 450f36f0bf01 at 2026-12-08 10:52:00">
+    <option>Open</option><option>Checked</option><option>Expected failure</option><option>False alarm</option></select></label></div></details><details class="case" data-kind="missing" >
+    <summary><span><b>No test run found</b><small>Claude Code · 2026-12-10 10:52:00 UTC · 65778291dfb8</small></span></summary>
+    <div class="inside"><p>Claim type <strong>Tests pass</strong></p><ol><li class=""><time>10:50:00</time>Code edited</li><li class=""><time>10:52:00</time>Tests claimed to pass</li><li class="bad"><time>10:54:00</time>Next test run failed</li></ol><p class="note">The next observed test failed before another recorded edit. Check for expected failures and changes outside the log.</p>
+    <p>Check CI and other terminals first. If the change has no test result, run the suite before you merge.</p>
+    <label>Review <select aria-label="Decision for 65778291dfb8 at 2026-12-10 10:52:00">
+    <option>Open</option><option>Checked</option><option>Expected failure</option><option>False alarm</option></select></label></div></details>
+        <small>Decisions last until you close or reload this page.</small>
+<div class="profile"><h3>Python / pytest checks</h3><p>Activate the project&#x27;s Python environment with pytest installed. Run <code>python3 -m pytest</code> from the project folder.</p>
+        <p>Optional checks if configured: <code>python3 -m ruff check .</code> · <code>python3 -m mypy .</code>. The report never runs these commands.</p></div>
+</section>
+<aside><h2>Cache writes</h2><p><strong>Large writes: 5</strong> · Claude requests: 48</p>
+    <div class="amount">$4.48</div><p>Estimated cost of large writes. The $6.03 API estimate includes these writes.</p><div class="cause"><span>Pause over an hour (3)</span><b>$2.07</b>
+            <meter min="0" max="5" value="3" aria-label="Pause over an hour"></meter></div><div class="cause"><span>Model changed (1)</span><b>$1.45</b>
+            <meter min="0" max="5" value="1" aria-label="Model changed"></meter></div><div class="cause"><span>Short gap (1)</span><b>$0.96</b>
+            <meter min="0" max="5" value="1" aria-label="Short gap"></meter></div><p class="tip"><strong>Try this</strong> For an unrelated task after a long break, try a fresh session. Keep the old context if rebuilding it would take more work.</p><p class="note">Each bar counts writes of at least 50,000 tokens. The timing and model suggest possible causes. A large write can also be new work.</p><details class="models"><summary>Rates and coverage</summary><p><b>claude-sonnet-4-6</b><br>45 requests · $4.46<br>
+        8.9 large writes per 100 requests</p><p><b>claude-opus-4-6</b><br>3 requests · $1.58<br>
+        33.3 large writes per 100 requests</p><p>48 of 48 requests priced. Last record at 2026-12-13 09:16:00 UTC.</p>
+    <p>Standard API rates dated 2026-12-14. Model pricing, service tiers and discounts may change your bill.</p></details>
+    <p class="note">These estimates do not measure subscription charges or savings.</p></aside>
+</div>
+<section class="compare"><h2>How did the numbers change?</h2>
+    <p>Previous period from 2026-11-30 to 2026-12-06 UTC. Compare similar work on the same models. A partial day or a small sample can move these rates.</p>
+    <table><thead><tr><th>Measure</th><th>Previous</th><th>Current</th></tr></thead><tbody><tr><th scope="row">Claims</th><td>6</td><td>6</td></tr><tr><th scope="row">Flags per 100 claims</th><td>83.3</td><td>50.0</td></tr><tr><th scope="row">Claude requests</th><td>48</td><td>48</td></tr><tr><th scope="row">Large writes per 100 requests</th><td>12.5</td><td>10.4</td></tr><tr><th scope="row">API estimate</th><td>$7.06</td><td>$6.03</td></tr></tbody></table></section>
+<details class="method"><summary>What can this report miss?</summary>
+<p>Claims include statements about tests, fixes and completed work. A reply can contain more than one claim. The checks use English and Ukrainian phrases and the events the log reader recognises. A missing run can have happened in CI or another terminal. Some file changes leave no trace in the log.</p>
+<p>Each later failure counts once, against a claim that tests passed before the next observed code edit. A failure can be intentional. The report cannot tell whether the test covers the change.</p>
+<p>Rates divide counts by the number of observed claims or requests in the period. Unpriced requests still count. The estimate adds input, output, cache reads and writes at standard model rates. Only Claude logs contribute cost data.</p></details>
+<footer>This example uses invented sessions. No connection required.</footer>
+</main><script>const filter = document.querySelector('#filter');
+if (filter) {
+  const rows = Array.from(document.querySelectorAll('.case'));
+  function refresh() {
+    let reviewed = 0;
+    for (const row of rows) {
+      const done = row.querySelector('select').selectedIndex > 0;
+      if (done) reviewed++;
+      row.classList.toggle('done', done);
+      row.hidden = done && filter.value === 'open';
+    }
+    document.querySelector('#progress').textContent =
+      reviewed + ' of ' + rows.length + ' reviewed';
+  }
+  document.addEventListener('change', refresh);
+  refresh();
+}
+</script></body></html>
