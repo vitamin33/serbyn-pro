@@ -247,3 +247,183 @@
     padding: 20px;
   }
 }
+
+/* tool library: hub and per-tool pages */
+.ds-tool-fig {
+  margin: 24px 0 0;
+}
+.ds-tool-figcap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font: 500 11px/1.6 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 0 8px;
+}
+.ds-tool-code {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  overflow-x: auto;
+  max-height: 560px;
+  font: 400 13px/1.55 var(--mono);
+  color: var(--fg);
+  white-space: pre;
+  tab-size: 2;
+}
+.ds-tool-code code {
+  font: inherit;
+  background: none;
+  padding: 0;
+  overflow-wrap: normal;
+}
+.ds-tool-cmds {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+.ds-tool-cmds .ds-tool-code {
+  max-height: none;
+}
+.ds-tool-origin {
+  font: 400 12px/1.5 var(--mono);
+  color: var(--muted);
+  margin: 8px 0 0;
+  max-width: none;
+}
+.ds-tool-details > summary {
+  cursor: pointer;
+  font: 500 13px/1.5 var(--mono);
+  color: var(--accent);
+  padding: 8px 0;
+}
+.ds-tool-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ds-tool-sec ul.ds-tool-plain {
+  max-width: var(--measure);
+  padding-left: 20px;
+  margin: 12px 0 0;
+}
+.ds-tool-plain li + li {
+  margin-top: 8px;
+}
+
+/* hub cards */
+.ds-tool-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.ds-tool-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ds-tool-card h3 {
+  margin: 0;
+  font: 700 20px/1.25 var(--display);
+  letter-spacing: -0.01em;
+}
+.ds-tool-card p {
+  margin: 0;
+}
+.ds-tool-card-meta {
+  font: 400 12px/1.5 var(--mono);
+  color: var(--muted);
+}
+.ds-tool-card .ds-link {
+  margin-top: auto;
+}
+
+/* scorecard */
+.ds-sc-progress {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ds-sc-form {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ds-sc-q {
+  margin: 0;
+  padding: 22px 0 0;
+  min-width: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.ds-sc-q legend {
+  padding: 0;
+  max-width: var(--measure);
+  font: 500 17px/1.45 var(--body, inherit);
+  color: var(--fg);
+}
+.ds-sc-num {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-right: 12px;
+}
+.ds-sc-opts {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+  max-width: var(--measure);
+}
+.ds-sc-opt {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ds-sc-opt:hover {
+  border-color: var(--line-strong);
+}
+.ds-sc-opt:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.ds-sc-opt:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ds-sc-opt input {
+  margin: 3px 0 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+.ds-sc-of {
+  font-size: 0.3em;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.ds-tool-result:focus {
+  outline: none;
+}

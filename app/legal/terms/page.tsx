@@ -5,7 +5,7 @@ import { Eyebrow } from '@/components/ds';
 export const metadata = pageMetadata.terms();
 
 export default function TermsPage() {
-  const lastUpdated = 'July 4, 2026';
+  const lastUpdated = 'December 16, 2026';
 
   return (
     <div className="min-h-screen py-16">
@@ -210,6 +210,50 @@ export default function TermsPage() {
                     </p>
                   </div>
                 </div>
+              </CardContent>
+            </Card>
+
+            {/* Digital products */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Digital Products</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 text-sm">
+                <p>
+                  Easelect LTD also makes a digital product, the Claude Code
+                  Reliability and Cost Kit, described at{' '}
+                  <a className="underline" href="/kit">
+                    serbyn.io/kit
+                  </a>
+                  . The sections above on service delivery and payment apply to
+                  consulting work and do not apply to it.
+                </p>
+                <p>
+                  The kit is sold through Polar, which acts as the merchant of
+                  record. Polar takes the payment, charges any tax that applies
+                  in your country and issues the receipt. Polar&apos;s own terms
+                  apply to the payment.
+                </p>
+                <p>
+                  The kit is a single payment. After payment you can download a
+                  ZIP file. It is for your own use: you may run it on your
+                  machines and in your work, and you may not resell the archive
+                  or share it publicly. The open-source parts inside it keep
+                  their own MIT licences.
+                </p>
+                <p>
+                  The kit reads log files on your machine and produces a report.
+                  Its flags and cost figures are estimates that point you to
+                  things worth checking. It is provided as is, with no promise
+                  that it finds every problem or that it lowers your costs.
+                </p>
+                <p>
+                  Refunds for the kit are covered by the{' '}
+                  <a className="underline" href="/legal/refunds">
+                    Refund Policy
+                  </a>
+                  .
+                </p>
               </CardContent>
             </Card>
 

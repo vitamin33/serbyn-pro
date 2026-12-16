@@ -22,8 +22,8 @@ export const CONTACT = {
   location: 'Kyiv, Ukraine',
 } as const;
 
-// Freshness cue — bump when content is materially refreshed. Today: 2026-07.
-export const UPDATED = 'July 2026';
+// Freshness cue — bump when content is materially refreshed. Today: 2026-12.
+export const UPDATED = 'December 2026';
 
 // Proof-of-method artifacts (home §04). GATED: a card renders only when its
 // artifact is real. The sample report is a build-time file check for
@@ -173,6 +173,97 @@ export const OFFERS: Offer[] = [
     href: '/fractional',
   },
 ];
+
+// Entry offers: small fixed-price steps below the three main offers. Kept out of
+// OFFERS so the home "Fixed-scope offers" row and its tests stay at three; the
+// nav, footer, llms.txt and the offer template read both lists.
+// PRICE: a starting value chosen on 2026-12-14, not tested with buyers. Change
+// it here and it changes everywhere.
+export const ENTRY_OFFERS: Offer[] = [
+  {
+    id: 'session-log-review',
+    name: 'Team Session Log Review',
+    price: '$300',
+    terms: 'flat · about 1 week · up to 10 developers',
+    summary:
+      'Each developer runs one local command on their Claude Code and Codex history. I read the counts for the team and send a one-page read, then walk you through it on a call.',
+    href: '/session-log-review',
+  },
+];
+
+export const ALL_OFFERS: Offer[] = [...OFFERS, ...ENTRY_OFFERS];
+
+// Credit wording for the entry offer (review → audit).
+export const ENTRY_UPSELL =
+  'Review fee credited against an audit started within 60 days.';
+
+// Paid kit. /kit is always reachable so the payment provider can review it.
+// The buy button renders only when `salesOpen` is true. Flip it once Polar has
+// approved the account and a real $39 payment went through; until then the
+// page is noindex and says that sales are not open. `contents` must list only
+// what is in the archive (products/kit/manifest.txt).
+export const KIT: {
+  name: string;
+  price: string;
+  checkoutUrl: string;
+  salesOpen: boolean;
+  demoHref: string;
+  refundDays: number;
+  summary: string;
+  contents: { title: string; detail: string }[];
+} = {
+  name: 'Claude Code Reliability and Cost Kit',
+  price: '$39',
+  checkoutUrl:
+    'https://buy.polar.sh/polar_cl_RrAUCjiRX0HWmk4T4oljIZYLULoZbKMyVFDtc3bCM2d',
+  salesOpen: false,
+  demoHref: '/kit-demo.html',
+  refundDays: 14,
+  summary:
+    'One command checks 7 days of your local Claude Code and Codex sessions. You get a report in your browser that shows edits, test results and claims in order.',
+  contents: [
+    {
+      title: 'The report you can click through',
+      detail:
+        'Each flagged claim opens into its timeline: the edit, the test run and the claim, with the time of each. You mark a case as checked, expected or a false alarm, and filter to the open ones.',
+    },
+    {
+      title: 'A hint for each case',
+      detail:
+        'Every case says what to check before you merge, for example to run the tests again on the edited code.',
+    },
+    {
+      title: 'Test command profiles',
+      detail:
+        'A Python and a Next.js profile show the test commands that fit the project. The report never runs them.',
+    },
+    {
+      title: 'Two periods side by side',
+      detail:
+        'A compare mode sets two neighbouring periods of the same length next to each other, so you can see if a change in how you work moved anything.',
+    },
+    {
+      title: 'Cache write estimates',
+      detail:
+        'Large cache writes in Claude Code, grouped by likely cause and priced at standard API rates. An estimate, for Claude Code only.',
+    },
+    {
+      title: 'Counts you can share',
+      detail:
+        'An export with counts and estimates only, without the timelines, for when you want to show the numbers to someone.',
+    },
+    {
+      title: 'Setup check and undo',
+      detail:
+        'A guided setup for the optional status line, a check that the install is in order, and an uninstall that puts your previous status line back.',
+    },
+    {
+      title: 'Guide, demo and five examples',
+      detail:
+        'A PDF guide, a working demo on sample data and five cases to practise on before you read your own sessions.',
+    },
+  ],
+};
 
 // Advisory is a lighter engagement without its own page (surfaced on /fractional).
 export const ADVISORY = {

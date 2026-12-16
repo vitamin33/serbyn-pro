@@ -9,7 +9,8 @@ const SITE_LINKS = [
   ...NAV_OFFERS.map(o => ({ href: o.href, label: o.label })),
   { href: '/work', label: 'Work' },
   { href: '/writing', label: 'Writing' },
-  { href: '/tools/claude-code-cache-rebuilds', label: 'Cache rebuild checker' },
+  { href: '/tools', label: 'Free tools' },
+  { href: '/kit', label: 'Reliability and Cost Kit' },
   { href: '/newsletter?src=site', label: 'False Green newsletter' },
 ];
 
@@ -88,6 +89,9 @@ export function SiteFooter({ variant }: { variant?: 'compact' }) {
             </TextLink>
             <TextLink href="/legal/terms" tone="muted">
               Terms of Service
+            </TextLink>
+            <TextLink href="/legal/refunds" tone="muted">
+              Refund Policy
             </TextLink>
             <span
               className="ds-mono"

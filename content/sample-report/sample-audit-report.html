@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample report: AI Agent Production-Readiness Audit</title>
+<style>
+  :root {
+    --bg: #fdfbf6;
+    --fg: #1c1b19;
+    --muted: #6b665d;
+    --line: #d3ccbf;
+    --chip: #ebe6dc;
+    --accent: #3a564f;
+    --accent-soft: #dfe8e3;
+    --claim-text: #9e5136;
+    --claim-soft: #f5e3da;
+    --baseline: #4f5b77;
+    --baseline-soft: #e3e6ee;
+    --interim: #8a5300;
+    --interim-soft: #f6e7c9;
+    --crit: #b3261e;
+    --high: #b06a00;
+    --med: #6b7a2a;
+    --low: #4f5b77;
+  }
+  @page { size: A4; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    color: var(--fg);
+    font-family: 'IBM Plex Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.45;
+  }
+  h1, h2, h3 { font-family: 'Manrope', 'Helvetica Neue', Helvetica, Arial, sans-serif; margin: 0; line-height: 1.2; }
+  h1 { font-size: 26pt; letter-spacing: -0.02em; }
+  h2 {
+    font-size: 14pt; letter-spacing: -0.01em;
+    margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid var(--accent);
+    break-after: avoid;
+  }
+  h2:first-child { margin-top: 0; }
+  h3 { font-size: 10.5pt; break-after: avoid; }
+  p { margin: 0 0 7px; }
+  ul { margin: 0 0 8px; padding-left: 16px; }
+  li { margin-bottom: 3px; }
+  .eyebrow {
+    font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 8px;
+  }
+  .sub { font-size: 12pt; color: var(--muted); margin: 8px 0 16px; }
+  .note {
+    border: 1.5px solid var(--claim-text); background: var(--claim-soft);
+    padding: 10px 14px; border-radius: 4px; margin: 14px 0 16px;
+    font-weight: 600; font-size: 10.5pt; break-inside: avoid;
+  }
+  .desc {
+    border-left: 3px solid var(--interim); background: var(--interim-soft);
+    padding: 8px 12px; margin: 8px 0; break-inside: avoid;
+  }
+  .desc .tag, .tag {
+    display: inline-block; font-size: 7pt; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 700; color: var(--interim);
+  }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 8.8pt; }
+  thead { display: table-header-group; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 7px; border-bottom: 1px solid var(--line); }
+  th { background: var(--chip); font-size: 7.8pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  tr { break-inside: avoid; }
+  td.k { width: 22%; font-weight: 600; color: var(--muted); }
+  .sev {
+    display: inline-block; font-weight: 700; font-size: 7.6pt; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #fff; padding: 1px 6px; border-radius: 3px; white-space: nowrap;
+  }
+  .sev.critical { background: var(--crit); }
+  .sev.high { background: var(--high); }
+  .sev.medium { background: var(--med); }
+  .sev.low { background: var(--low); }
+  .st { font-weight: 600; white-space: nowrap; }
+  .st.fixed { color: var(--accent); }
+  .st.open { color: var(--claim-text); }
+  .st.partly { color: var(--interim); }
+  .finding {
+    border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin: 0 0 10px;
+    break-inside: avoid; background: #fff;
+  }
+  .finding .head { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .finding .head h3 { flex: 1; }
+  .finding dl { margin: 0; display: grid; grid-template-columns: 62px 1fr; gap: 3px 10px; }
+  .finding dt { font-size: 7.8pt; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; color: var(--muted); padding-top: 1px; }
+  .finding dd { margin: 0; }
+  .small { font-size: 8.4pt; color: var(--muted); }
+  .num { font-variant-numeric: tabular-nums; }
+  .pagebreak { break-before: page; }
+  .cta { border: 1.5px solid var(--accent); background: var(--accent-soft); padding: 14px 16px; border-radius: 4px; break-inside: avoid; }
+  code { font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 8.4pt; background: var(--chip); padding: 0 3px; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: COVER ============ -->
+<section>
+  <div class="eyebrow">Sample report</div>
+  <h1>AI Agent Production-Readiness Audit</h1>
+  <p class="sub">Subject: DW, my spec-driven development pipeline, and the dev loop around it</p>
+
+  <div class="note">This sample audits my own pipeline. Client reports follow the same structure.</div>
+
+  <table>
+    <tbody>
+      <tr><td class="k">Subject</td><td>DW, the autonomous spec-driven development pipeline I designed and built, and the dev loop that surrounds it.</td></tr>
+      <tr><td class="k">Auditor</td><td>Vitalii Serbyn. Here the auditor and the author of the system are the same person.</td></tr>
+      <tr><td class="k">Evidence</td><td>My own published write-ups about this pipeline, dated 2026-05-26 to 2026-06-23, and the run count on the methodology page of this site. Listed in section 7.</td></tr>
+      <tr><td class="k">Access</td><td>None needed. In a client audit I work from read-only access to the repository, run logs and traces, and a way to replay representative runs.</td></tr>
+      <tr><td class="k">Format</td><td>Findings with a severity, the evidence behind each, and a prioritized fix list. That is what a client receives.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>1. What this sample is, and what it is not</h2>
+  <ul>
+    <li>I compiled it from my own earlier write-ups. I did not re-run the pipeline for this document. No finding here is a fresh measurement.</li>
+    <li>Every finding comes from an incident I already described in public. Nothing is made up and nothing is taken from a client.</li>
+    <li>I audited my own system, so the usual caution applies. That is why each finding names the write-up it came from, and why the limits are in section 7.</li>
+    <li>Where the sources have no material for a section of the audit, I say so. Those parts are marked <span class="tag">Description, not a finding</span> and tell you what a client report holds there.</li>
+  </ul>
+
+  <h2>2. How severity is defined</h2>
+  <p>Severity is my judgment. The facts under each rating come from the sources. I rate by what the problem could do, using four levels.</p>
+  <table>
+    <thead><tr><th style="width:15%">Level</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sev critical">Critical</span></td><td>The system says work succeeded when it did not, and that false result reaches the main branch or the trust record.</td></tr>
+      <tr><td><span class="sev high">High</span></td><td>A gap that lets unchecked work through, or exposes the machine the system runs on.</td></tr>
+      <tr><td><span class="sev medium">Medium</span></td><td>A false rejection, a stall or a blind spot. It costs time or hides signal, but it does not record a false success.</td></tr>
+      <tr><td><span class="sev low">Low</span></td><td>A known, bounded gap with a workaround.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Status is taken from the sources. Fixed means a source says the fix shipped. Open means the latest source that mentions the issue still calls it a gap. Dates are the dates of those sources.</p>
+</section>
+
+<!-- ============ SUMMARY ============ -->
+<section class="pagebreak">
+  <h2>3. Summary</h2>
+  <h3>The system</h3>
+  <p>DW is a pipeline I run alone. A person dictates intent. A decomposer cuts it into specs a machine can check. A headless agent (one with no human at the terminal) does the work in stages: research, plan, code, review, QA. A program I call the walker reads the agent's structured result and asks one y/N question before the merge. Then it merges and checks that the change landed. Last, it writes a row to an append-only ledger. The ledger is the record of trust. Autonomy is meant to be earned against it, and auto-merge stays off until the false-green rate is proven low. A false green is a success report that the evidence does not back.</p>
+
+  <h3>The result</h3>
+  <p>I found 11 issues. 3 are Critical, 3 are High, 4 are Medium and 1 is Low. By the sources, 7 are fixed, 1 is partly fixed and 3 are open. All three Critical findings are fixed. The most serious one still open is F6: the system runs on a live machine with no isolation, and the trust check has a bypass flag.</p>
+  <p>Read the severity column with one fact in mind. Four of the six original incidents ended with a success being reported that the evidence did not back. That is my reading of the sources. One incident was the opposite, a false rejection of clean work. One ended in a stop with no result at all.</p>
+
+  <h3>Findings at a glance</h3>
+  <table>
+    <thead><tr><th style="width:6%">ID</th><th>Finding</th><th style="width:12%">Severity</th><th style="width:15%">Status</th></tr></thead>
+    <tbody>
+      <tr><td>F1</td><td>A missing verdict was read as a pass</td><td><span class="sev critical">Critical</span></td><td class="st fixed">Fixed</td></tr>
+      <tr><td>F2</td><td>MERGED was printed, nothing had landed</td><td><span class="sev critical">Critical</span></td><td class="st fixed">Fixed</td></tr>
+      <tr><td>F3</td><td>The merge step ran against the wrong branch</td><td><span class="sev critical">Critical</span></td><td class="st fixed">Fixed</td></tr>
+      <tr><td>F4</td><td>QA covered a subset and passed over a red full suite</td><td><span class="sev high">High</span></td><td class="st fixed">Fixed</td></tr>
+      <tr><td>F5</td><td>A verdict function passed on empty output</td><td><span class="sev high">High</span></td><td class="st fixed">Fixed</td></tr>
+      <tr><td>F6</td><td>No isolation, and a bypass flag in the trust check</td><td><span class="sev high">High</span></td><td class="st open">Open (2026-06-17)</td></tr>
+      <tr><td>F7</td><td>Strict consumer, producer never told the rules</td><td><span class="sev medium">Medium</span></td><td class="st fixed">Fixed</td></tr>
+      <tr><td>F8</td><td>A background check that could never report back</td><td><span class="sev medium">Medium</span></td><td class="st fixed">Fixed</td></tr>
+      <tr><td>F9</td><td>Tools assumed an environment worktrees do not have</td><td><span class="sev medium">Medium</span></td><td class="st partly">Partly fixed</td></tr>
+      <tr><td>F10</td><td>The judges behind the verdicts are not calibrated</td><td><span class="sev medium">Medium</span></td><td class="st open">Open (2026-06-20)</td></tr>
+      <tr><td>F11</td><td>Second codebase needs a person for parallel runs</td><td><span class="sev low">Low</span></td><td class="st open">Open (2026-06-23)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What works</h3>
+  <p>Every catch in the sources happened because something refused to read a missing or unclear signal as success: the verify step, the strict parser, the explicit STOP. The ledger also earned its place. It showed a drop in pass rate after a prompt change, before that change was promoted. It also exposed the empty-output bug in F5. Each caught failure became a permanent test, on the same day (S7).</p>
+</section>
+
+<!-- ============ FINDINGS ============ -->
+<section class="pagebreak">
+  <h2>4. Findings</h2>
+  <p class="small">Each finding has the same fields: evidence, impact, fix and source. Sources are listed in section 7.</p>
+
+  <div class="finding">
+    <div class="head"><h3>F1. A missing verdict was read as a pass</h3><span class="sev critical">Critical</span><span class="st fixed">Fixed</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>The walker dispatched the agent, the agent finished, and the walker recorded a pass. The agent's verdict was never read. The result field came back empty and the walker fell through to a default that looked like success. It also took the first result-shaped key in the output, which could be a JSON fragment from the agent's own reasoning. It was caught because a run that should have stopped did not.</dd>
+      <dt>Impact</dt><dd>Any pass in the ledger could be a pass nobody checked. The one number used to decide how much autonomy to grant would be wrong.</dd>
+      <dt>Fix</dt><dd>The walker reads the last fenced JSON block in the agent's output as the result. A missing or unrecognized outcome is an explicit STOP. The source names the cost: runs that used to pass silently now stop, and the green count dropped.</dd>
+      <dt>Source</dt><dd>S1 mechanism 1, S2</dd>
+    </dl>
+  </div>
+
+  <div class="finding">
+    <div class="head"><h3>F2. MERGED was printed, nothing had landed</h3><span class="sev critical">Critical</span><span class="st fixed">Fixed</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>The walker printed MERGED, wrote a pass row to the ledger and added the spec to the merged set. The main branch on the remote had no implementation commit. The work sat uncommitted in the working tree. A later <code>git pull</code> showed the files still dirty. Two bugs fed each other: the agent's instructions never required a branch and a commit, and the merge step never checked that anything landed.</dd>
+      <dt>Impact</dt><dd>The ledger claimed a merge that never happened.</dd>
+      <dt>Fix</dt><dd>The instructions now require a feature branch and a commit of every owned file before the result is emitted. A post-merge step confirms the change is on the remote main branch. If it is not, the walker prints MERGE-VERIFY-FAILED, skips the merged set and exits non-zero. Each ledger row now carries a <code>merge_verified</code> flag.</dd>
+      <dt>Source</dt><dd>S1 mechanism 2</dd>
+    </dl>
+  </div>
+
+  <div class="finding">
+    <div class="head"><h3>F3. The merge step ran against the wrong branch</h3><span class="sev critical">Critical</span><span class="st fixed">Fixed</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>MERGE-VERIFY-FAILED appeared four times in a row, on four consecutive specs. Each time the merge step returned success, verification said the branch never landed, and I finished the merge by hand. The pre-merge check used the branch the agent created (<code>feat/&lt;id&gt;</code>). The merge step derived a different name (<code>dw/&lt;id&gt;</code>) and ran the merge on a pull request that never existed. A second bug was waiting behind it: verification used git ancestry, which gives a false negative after a squash merge.</dd>
+      <dt>Impact</dt><dd>Without the independent verify step, the ledger would have recorded four merges that never happened. I rate it Critical for that reason, even though the verify step stopped it every time.</dd>
+      <dt>Fix</dt><dd>The merge step pushes the branch the agent reports, opens a pull request and squash-merges it. Verification checks that the pull request shows as merged on the remote.</dd>
+      <dt>Source</dt><dd>S1 mechanism 6</dd>
+    </dl>
+  </div>
+
+  <div class="finding">
+    <div class="head"><h3>F4. QA covered a subset and passed over a red full suite</h3><span class="sev high">High</span><span class="st fixed">Fixed</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>A pull request added a new agent definition that broke an existing contract test. The dev loop's QA step said green. CI's full test run was red. The merge went through. Two gaps lined up. The eval runner ran only a curated subset plus a metric floor, never the full suite. And the merge check did not require the full-suite job to be green.</dd>
+      <dt>Impact</dt><dd>A contract violation shipped with a green label on it. The label described a smaller scope than the reader assumed.</dd>
+      <dt>Fix</dt><dd><code>full_suite_green</code> is now a required condition next to <code>eval-green</code>, and the merge check stops when it cannot tell. The check keeps a registry of conditions, each with a named failure mode. The cost the source names: the check reports ready less often and some fast iterations are blocked.</dd>
+      <dt>Source</dt><dd>S1 mechanism 3, S3</dd>
+    </dl>
+  </div>
+
+  <div class="finding">
+    <div class="head"><h3>F5. A verdict function passed on empty output</h3><span class="sev high">High</span><span class="st fixed">Fixed</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>The golden-set match returned true when the output string was empty, because it compared nothing to nothing. The ledger, plus a manual look at the spread of verdicts, exposed it.</dd>
+      <dt>Impact</dt><dd>False greens would have piled up unseen. The source gives no count of how many runs were affected.</dd>
+      <dt>Fix</dt><dd>One line of guard logic. Finding it needed the ledger.</dd>
+      <dt>Source</dt><dd>S4</dd>
+    </dl>
+  </div>
+
+  <div class="finding">
+    <div class="head"><h3>F6. No isolation, and a bypass flag in the trust check</h3><span class="sev high">High</span><span class="st open">Open as of 2026-06-17</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>My own statement in two sources. Runs happen on a live machine with no sandbox. The trust check has a bypass flag that I describe as one logic mistake away from a real incident. A compensating control exists. Actions are limited by trust tiers L0 to L4, and nothing above a set blast radius (how much damage an action can do) runs without a human checkpoint. I did not test the bypass path for this sample.</dd>
+      <dt>Impact</dt><dd>The only protection is policy. If a policy check fails or the flag is set by mistake, the agent acts on a real machine.</dd>
+      <dt>Fix</dt><dd>The sources name the target: a fresh container per run, network egress controls, and a clean file system removed after each run. See the fix list.</dd>
+      <dt>Source</dt><dd>S4, S1</dd>
+    </dl>
+  </div>
+
+  <div class="finding">
+    <div class="head"><h3>F7. Strict consumer, producer never told the rules</h3><span class="sev medium">Medium</span><span class="st fixed">Fixed</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>A clean run was rejected. The agent wrote <code>outcome: "success"</code>. The walker accepts only three words: <code>ready_for_gate</code>, <code>ready_for_human_gate</code> and <code>complete</code>. Nothing told the agent which words counted, so it chose a natural one. It surfaced because the F1 fix made the refusal readable.</dd>
+      <dt>Impact</dt><dd>A false rejection. It is the mirror of a false green and has the same cause: the contract was stated to one side only. It wastes a good run and hides the real rejection reasons.</dd>
+      <dt>Fix</dt><dd>The allowed words are written into the agent's instructions, generated from the same set the walker uses. A cross-check test fails the build if the two sides differ.</dd>
+      <dt>Source</dt><dd>S1 mechanism 4, S5</dd>
+    </dl>
+  </div>
+
+  <div class="finding">
+    <div class="head"><h3>F8. A background check that could never report back</h3><span class="sev medium">Medium</span><span class="st fixed">Fixed</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>A headless run finished its task, then exited without a result. Its last message said it was running the full suite in the background and waiting for the completion notice. Nothing wakes a headless single-shot process. The walker received no result block and stopped.</dd>
+      <dt>Impact</dt><dd>The pipeline failed safe, but the run was lost. The agent assumed it would be woken up when the check finished. This mode has no such wake-up.</dd>
+      <dt>Fix</dt><dd>The dev-lead contract now says that in headless mode every check runs to completion before the merge step. Backgrounding a check is an ESCALATE.</dd>
+      <dt>Source</dt><dd>S1 mechanism 5</dd>
+    </dl>
+  </div>
+
+  <div class="finding">
+    <div class="head"><h3>F9. Tools assumed an environment worktrees do not have</h3><span class="sev medium">Medium</span><span class="st partly">Partly fixed</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>Three failures while building worktree parallelism. A linked worktree has no <code>.venv</code>, so subagents could not run the tests or the linter and every task escalated with <code>no_report_emitted</code>. The approve step ran a bare <code>git push</code>, which fails on a new worktree branch with no upstream. The walker refused a whole set of specs when one was already merged. These are not false greens. Same family: a tool assuming an environment it does not have.</dd>
+      <dt>Impact</dt><dd>Verification looked unavailable when the interpreter was only missing. Parallel runs stalled. No false success was recorded.</dd>
+      <dt>Fix</dt><dd>The source says the venv fix (link or create it in worktree setup) was straightforward once diagnosed. It states no fix for the other two. A declarative environment manifest per worktree, checked before the first agent runs, is not built yet and is in the queue.</dd>
+      <dt>Source</dt><dd>S1 update, S6</dd>
+    </dl>
+  </div>
+
+  <div class="finding">
+    <div class="head"><h3>F10. The judges behind the verdicts are not calibrated</h3><span class="sev medium">Medium</span><span class="st open">Open as of 2026-06-20</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>Every ledger verdict came from a metric, a golden-set match or a heuristic check. None of these is checked against human ground truth at scale. There is no calibrated LLM-as-judge yet. The false-green rate of the judges is unknown.</dd>
+      <dt>Impact</dt><dd>The ledger is honest about what the judges said. It cannot say how often the judges were wrong. That is why I treat it only as a way to measure.</dd>
+      <dt>Fix</dt><dd>A calibrated LLM-as-judge, scored against a human-reviewed sample. Run records and verdict records are stored separately, so old runs can be re-judged without starting over.</dd>
+      <dt>Source</dt><dd>S4, S1 update</dd>
+    </dl>
+  </div>
+
+  <div class="finding">
+    <div class="head"><h3>F11. Second codebase needs a person for parallel runs</h3><span class="sev low">Low</span><span class="st open">Open as of 2026-06-23</span></div>
+    <dl>
+      <dt>Evidence</dt><dd>The kit also runs in a second codebase, Crest. A real squash-merged smoke pull request completed the loop end to end there. The report-persistence hook in that codebase emits a stub, so fully autonomous parallel runs still need me present for the handoff.</dd>
+      <dt>Impact</dt><dd>The claim that the kit works beyond one repository rests on one smoke run and has one known gap. The gap is bounded and I work around it by hand.</dd>
+      <dt>Fix</dt><dd>Replace the stub so the handoff no longer needs a person.</dd>
+      <dt>Source</dt><dd>S6, S1 update</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ DELIVERABLE SECTIONS ============ -->
+<section class="pagebreak">
+  <h2>5. The audit deliverables, applied to DW</h2>
+  <p>A client audit has six deliverables. This section covers the first four. The fix list is section 6 and the readout call is described on the last page. Where the sources hold real material I use it. Where they do not, I say what a client report contains.</p>
+
+  <h3>5.1 Trajectory evaluation suite</h3>
+  <p>An outcome check asks whether the result is right. A trajectory check asks whether the agent got there by doing the work.</p>
+  <p><strong>What exists in DW.</strong> A feature called DW-TRAJ-EVAL adds a deterministic evaluator, one with no model in the loop, to every run. It reads the ordered list of stages and the number of tool calls in each stage. It flags a run that is green on outcome but wrong on the path: review skipped, stages out of order, or a change not grounded in anything the agent read. The grounding rule looks at the tool-call count, so the mere presence of a stage earns nothing. A search stage that ran and read nothing (<code>tool_uses == 0</code>) fires <code>ungrounded_change</code>. The source says the feature was itself built through the pipeline.</p>
+  <div class="desc">
+    <span class="tag">Description, not a finding</span>
+    <p style="margin:3px 0 0">The sources give no count of runs scored by the trajectory evaluator and no trajectory pass rate. I do not invent one. In a client report this section holds a set of replayable evals over your agents' real execution paths, each with a measured pass rate on your runs.</p>
+  </div>
+
+  <h3>5.2 False-green-rate report</h3>
+  <p><strong>What the sources support.</strong> My pipeline caught 6 distinct mechanisms, over roughly a week, by which it reported success when nothing, or the wrong thing, had happened. Those are the findings F1 to F4, F7 and F8. Section 3 gives my reading of how they split by type.</p>
+  <p><strong>What they do not support.</strong> A rate. Six mechanisms counts kinds of failure. It says nothing about a share of runs. The sources do not say how many runs those six touched. The June posts say the ledger was too small for a claim such as a false-green rate below 5%. I make no such claim here either.</p>
+  <div class="desc">
+    <span class="tag">Description, not a finding</span>
+    <p style="margin:3px 0 0">In a client report this section measures the rate on your pipeline. It counts the success reports that evidence does not back against all runs, and traces each case to its cause.</p>
+  </div>
+
+  <h3>5.3 Evidence-binding gap analysis</h3>
+  <p>A green has to point at the evidence that earned it. In DW the clearest case is the <code>merge_verified</code> flag. The verify step sets it, and that step checks the remote. The merge step that was supposed to cause the merge does not set it. The walker writes the ledger. The agent does not. The methodology page (S8) defines a pass as a run that meets the spec's acceptance checks with no human edits to the change. A run a person had to finish counts as a non-pass.</p>
+  <p><strong>Gaps found.</strong> F1 (a pass with no verdict behind it), F2 (a merge with no landing behind it) and F4 (a green that did not say its scope, a subset). The lesson in S3 is to name the scope or the green misleads. The condition registry from the F4 fix is how DW now makes that scope readable.</p>
+  <p class="small">I found no gap in the sources beyond those. That means none was described. It does not mean none exists.</p>
+
+  <h3>5.4 Trust-tier and permission review</h3>
+  <p><strong>What the sources support.</strong> DW limits actions by trust tiers L0 to L4. Nothing above a set blast radius runs without a human checkpoint. There is also one y/N question before every merge. The bypass flag and the lack of isolation are in F6.</p>
+  <div class="desc">
+    <span class="tag">Description, not a finding</span>
+    <p style="margin:3px 0 0">The sources do not list DW's actions by tier, so this sample has no per-action map and I will not make one up. In a client report this section lists every action your agents can take. Next to each it shows the tier it holds today, the tier it should hold, and the evidence.</p>
+  </div>
+</section>
+
+<!-- ============ FIX LIST + LIMITS ============ -->
+<section class="pagebreak">
+  <h2>6. Prioritized fix list</h2>
+  <p>Only open and partly fixed items are listed, because the fixed ones are done. Order is by risk first. Effort is my estimate. The sources give no effort figures for these items. The fix itself follows the sources, except where marked as my recommendation.</p>
+  <table>
+    <thead><tr><th style="width:5%">#</th><th>Fix</th><th style="width:9%">Closes</th><th style="width:10%">Effort</th><th style="width:26%">Why here</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Run each DW run in a fresh container with network egress controls and a clean file system removed afterwards. My recommendation: also add a test that sets the bypass flag and fails when anything above the allowed tier runs.</td><td>F6</td><td>Large</td><td>The only High still open. It is the one finding that touches the real machine.</td></tr>
+      <tr><td>2</td><td>Score a calibrated LLM-as-judge against a human-reviewed sample. Re-judge the stored runs with it and track where old and new verdicts differ.</td><td>F10</td><td>Large</td><td>Without it, no pass rate can be turned into a claim about false greens.</td></tr>
+      <tr><td>3</td><td>Write an environment manifest per worktree and check it before the first agent runs. Fix or confirm the other two F9 items, the bare push and the refused spec set.</td><td>F9</td><td>Small to medium</td><td>Cheap, and it removes a whole group of stalled runs.</td></tr>
+      <tr><td>4</td><td>Replace the report-persistence stub in the second codebase.</td><td>F11</td><td>Medium</td><td>Low risk. It turns a one-time smoke proof into something that runs unattended.</td></tr>
+      <tr><td>5</td><td>Keep growing the ledger and keep auto-merge off until the false-green rate is proven low against real data. Make no rate claim before then.</td><td>Limit in section 7</td><td>Ongoing</td><td>This is the standing rule of the system. The sources name it, I only restate it.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. What this report does not show</h2>
+  <ul>
+    <li><strong>No fresh measurement.</strong> I compiled this from my own earlier write-ups and did not re-run DW. The auditor and the author are the same person.</li>
+    <li><strong>Small numbers.</strong> The methodology page reports 101 logged runs at a 0.94 pass rate. A run is one spec taken to a terminal state. A pass means the acceptance checks are met with no human edits. The figure is measured on my own system. The June posts quoted about 58 runs at about 93% with the trust threshold met (min 10 / 0.8, both cleared) and called that far too small for a claim like a false-green rate under 5%. The sources do not explain how the count moved from 58 to 101, and they say nothing about whether 101 is large enough. I treat it as small until new data says otherwise.</li>
+    <li><strong>Mostly one codebase.</strong> A second codebase has one smoke run and one known gap (F11).</li>
+    <li><strong>No cost or latency data.</strong> The sources have none, so this sample has no cost section. A client audit meters cost alongside false greens. The source posts mention one cost: verification round-trips add latency.</li>
+    <li><strong>Evidence gaps.</strong> F6, F10 and F11 rest on my statements that these are open. I did not test them for this document.</li>
+  </ul>
+  <p class="small"><strong>Sources.</strong> Each is a post on this site (serbyn.io/blog/&lt;slug&gt;) or the methodology page (serbyn.io/methodology).</p>
+  <p class="small"><strong>S1</strong> Six False-Greens in a Self-Auditing Agent Pipeline (includes the update of 2026-06-20) (2026-05-26). <strong>S2</strong> Permissive Parsing Is a False-Green Factory (2026-05-30). <strong>S3</strong> QA Is Only as Honest as Its Coverage (2026-06-03). <strong>S4</strong> The Calibration Ledger: 58 Runs, 93% Pass, n Is Small (2026-06-17). <strong>S5</strong> One-Sided Contracts Break Agent Pipelines (2026-06-08). <strong>S6</strong> The Arc Since the Six Were Caught (2026-06-23). <strong>S7</strong> False Greens: Three Structural Observations (2026-06-12). <strong>S8</strong> DW methodology page: how runs and passes are counted (no date on page).</p>
+</section>
+
+<!-- ============ NEXT STEP ============ -->
+<section class="pagebreak">
+  <h2>8. Next step: the same audit on your agents</h2>
+  <div class="cta">
+    <p style="margin:0 0 6px"><strong>AI Agent Production-Readiness Audit</strong></p>
+    <p style="margin:0 0 6px"><span style="font-size:20pt;font-weight:700;font-family:'Manrope','Helvetica Neue',Arial,sans-serif">$3,500</span> &nbsp; flat, about 2 weeks, fixed scope.</p>
+    <p style="margin:0">If you then want me to own the reliability and cost work, the audit fee is credited against a retainer started within 60 days.</p>
+  </div>
+
+  <h3 style="margin-top:14px">What you receive</h3>
+  <ul>
+    <li>Trajectory evaluation suite: replayable evals over your agents' real execution paths.</li>
+    <li>False-green-rate report: where your pipeline reports success it has not earned.</li>
+    <li>Evidence-binding gap analysis: every green checked against the evidence behind it.</li>
+    <li>Trust-tier and permission review: what your agents may do against what they should be allowed, mapped to L0 to L4.</li>
+    <li>Prioritized fix list: findings ranked by production risk and effort, each with a concrete fix.</li>
+    <li>Readout call and a written report like this one, sanitized so you can circulate it.</li>
+  </ul>
+
+  <h3>How the two weeks run</h3>
+  <table>
+    <tbody>
+      <tr><td class="k">Days 1 to 2</td><td>Kickoff and access. Scope, read-only access, and a shared definition of production-ready for your system.</td></tr>
+      <tr><td class="k">Week 1</td><td>Capture real trajectories, build the eval suite, meter false greens and cost.</td></tr>
+      <tr><td class="k">Week 2</td><td>Findings, severity, evidence and the fix list, delivered as a written report and a readout call.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Book it</h3>
+  <table>
+    <tbody>
+      <tr><td class="k">Booking</td><td>https://calendly.com/serbyn-vitalii/consulting</td></tr>
+      <tr><td class="k">Email</td><td>serbyn.vitalii@gmail.com</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Vitalii Serbyn, Agentic Systems Architect. Kyiv, Ukraine. Easelect LTD.</p>
+</section>
+
+</body>
+</html>

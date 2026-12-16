@@ -170,6 +170,20 @@ export function groupPostsByMonth(posts: BlogPost[]) {
 /** Slugs and keywords that mark a post as being about LLM spend. */
 const COST_RE = /cost|spend|bill|cache|token|pricing/i;
 
+// Posts about coding agents on a developer's machine (Claude Code, Codex,
+// hooks, session logs). Their readers are engineers and tech leads, so the
+// closing offer is the team session log review and the free tools.
+const CODING_AGENT_RE =
+  /claude-code|codex|hook|session-log|proof-of-green|coding-agent/i;
+export function isCodingAgentPost(post: {
+  slug: string;
+  keywords?: string[];
+}): boolean {
+  return CODING_AGENT_RE.test(
+    [post.slug, ...(post.keywords ?? [])].join(' ').replace(/\s+/g, '-')
+  );
+}
+
 export function isCostPost(post: BlogPostMeta): boolean {
   return (
     COST_RE.test(post.slug) || (post.keywords ?? []).some(k => COST_RE.test(k))

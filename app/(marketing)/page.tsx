@@ -6,6 +6,7 @@ import {
   CostExhibit,
   Eyebrow,
   FinalCta,
+  Masthead,
   OfferColumns,
   PostWall,
   ProofOfMethodCard,
@@ -164,6 +165,12 @@ export default function HomePage() {
               <BookingCta location="hero" />
               <EmailCta location="hero" />
             </div>
+            <p style={{ margin: 0, color: 'var(--muted)' }}>
+              Not ready for a call?{' '}
+              <TextLink href="/tools">
+                Start with the free Claude Code tools →
+              </TextLink>
+            </p>
             <div>
               <SignoffStrip items={TRUST_CHIPS} />
               <Eyebrow as="p" size="sm" className="!mt-2.5">
@@ -391,6 +398,9 @@ export default function HomePage() {
             />
             <div className="ds-mt-40 ds-rule-top">
               <PostWall groups={[{ posts }]} size="sm" />
+            </div>
+            <div className="ds-mt-48">
+              <Masthead variant="card" location="home_writing" id="nl-home" />
             </div>
           </div>
         </section>

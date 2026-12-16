@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { OFFERS } from '@/lib/facts';
+import { ALL_OFFERS } from '@/lib/facts';
 
 // Canonical @id for the site's Person entity — referenced by Organization,
 // Service.provider, and BlogPosting.author so assistants resolve one entity
@@ -229,12 +229,13 @@ const SERVICE_TYPE: Record<string, string> = {
   audit: 'AI agent reliability audit',
   'llm-cost-teardown': 'LLM cost engineering',
   fractional: 'Fractional AI architecture',
+  'session-log-review': 'AI coding agent session review',
 };
 
 // Service schema for an offer page (F12). Price is pulled from the canonical
 // OFFERS so structured data can never drift from the rendered price.
 export function generateServiceSchema(offerId: string) {
-  const offer = OFFERS.find(o => o.id === offerId);
+  const offer = ALL_OFFERS.find(o => o.id === offerId);
   if (!offer) return null;
   const priceValue = offer.price.replace(/[^0-9]/g, '');
   const isMonthly = /\/mo/.test(offer.price);

@@ -1,0 +1,1 @@
+Copied from https://github.com/vitamin33/proof-of-green at commit 1aaec70aecc1f516fa60404ec74ca8d1d22ece3 (plugin version 0.2.1)

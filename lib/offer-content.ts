@@ -390,3 +390,119 @@ export const FRACTIONAL_CONTENT: OfferPageContent = {
     },
   ],
 };
+
+// Entry offer (ENTRY_OFFERS in facts.ts). The numbers in this block are from my
+// own history, published in content/blog/proof-of-green-checks-every-done.mdx
+// and in docs/AUDIT.md of github.com/vitamin33/proof-of-green.
+export const SESSION_REVIEW_CONTENT: OfferPageContent = {
+  offerId: 'session-log-review',
+  kicker: 'team session log review',
+  h1: 'How often do your coding agents say "done" with no test run behind it?',
+  promise:
+    'Each developer runs one local command on their Claude Code and Codex history. It prints counts only. You send me the blocks, and I send back one page on where your team stands and what to check first.',
+  deliverablesHeading: 'What you get',
+  deliverables: [
+    {
+      title: 'One page on your team',
+      detail:
+        'The counts for every developer side by side, next to my own baseline: 448 of 1,227 claims in my history had no test run after the last code change.',
+    },
+    {
+      title: 'Where the risk sits',
+      detail:
+        'Which agent and which kind of claim carry most of the flags, and which developers or repos stand out from the rest of the team.',
+    },
+    {
+      title: 'What to read by hand',
+      detail:
+        'The short list of cases worth opening first. A flag is only a place to look. When 46 of mine were read one by one, 3 held up as a real problem.',
+    },
+    {
+      title: 'Would a check at "done" pay off',
+      detail:
+        'A plain answer on whether the proof-of-green plugin in warn mode is worth turning on for your team, and with which test command.',
+    },
+    {
+      title: 'A 45-minute readout call',
+      detail:
+        'We go through the page together and I answer questions from the people who will act on it.',
+    },
+  ],
+  methodHeading: 'How the review runs',
+  methodIntro:
+    'The script is open source and makes no network calls. You can read all three files before anyone runs it.',
+  method: [
+    {
+      name: 'Run the command',
+      detail:
+        'Each developer clones proof-of-green and runs analysis/audit.py. It needs Python 3.9 or newer and nothing else. Two months of history take under a minute.',
+    },
+    {
+      name: 'Send the blocks',
+      detail:
+        'The output is a few lines of counts and short hashes of project folders. No prompt, no reply, no command, no file name and no code is in it.',
+    },
+    {
+      name: 'I read them',
+      detail:
+        'I compare the developers with each other and with my baseline, and write down what stands out and what the counts cannot tell.',
+    },
+    {
+      name: 'Readout',
+      detail:
+        'You get the page, then the call. If the numbers say there is nothing to fix, the page says so.',
+    },
+  ],
+  timeline: [
+    {
+      phase: 'Collect',
+      when: 'Day 1–2',
+      detail: 'Your developers run the command and you send me the blocks.',
+    },
+    {
+      phase: 'Read',
+      when: 'Day 3–4',
+      detail: 'I write the one-page read.',
+    },
+    {
+      phase: 'Readout',
+      when: 'Day 5',
+      detail:
+        'The call. The dates are an estimate and depend on how fast the blocks arrive.',
+    },
+  ],
+  forYou: [
+    'You lead 3 to 10 developers who work with Claude Code or Codex every day.',
+    'You want a number for how the agents verify their work before you change any process.',
+    'Your code and your session logs must stay on your machines.',
+  ],
+  notForYou: [
+    'You work alone. Run the command yourself, the post explains how to read the block.',
+    'Your agents run in production for end users. The audit is the right offer for that.',
+    'You need a judgement on test quality. The counts cannot give one.',
+  ],
+  scopingNote:
+    'Tested on macOS and Linux. Windows is untested. More than 10 developers: write to me first.',
+  faq: [
+    {
+      q: 'What leaves our machines?',
+      a: 'Only the printed block: counts and 6-character hashes of project folders. The script makes no network calls and you can read it before running it.',
+    },
+    {
+      q: 'Can we do this ourselves for free?',
+      a: 'Yes. The script and the guide to reading its output are free and open. The review adds my read across the whole team, the comparison with a baseline, and the call.',
+    },
+    {
+      q: 'How reliable are the flags?',
+      a: 'Not very, on their own. In my history about 1 in 15 flags held up when read one by one. That is why the page tells you where to look and does not call any developer wrong.',
+    },
+    {
+      q: 'What if the review shows a bigger problem?',
+      a: 'Then the audit is the next step, and the review fee is credited against an audit started within 60 days.',
+    },
+    {
+      q: 'How do we pay?',
+      a: 'By invoice from Easelect LTD in USD, GBP or EUR.',
+    },
+  ],
+};
