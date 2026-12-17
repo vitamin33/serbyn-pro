@@ -30,3 +30,4 @@ task = setup · metrics · draft · refresh · weekly · monthly · distribute. 
 2026-12-15 06:15 UTC | draft | skip | no ready rows in Next (rows 3 and 7 still needs-grounding, rest drafted or dropped); backlog needs a weekly refill (4th day in a row, last weekly refill failed on repo listing 403)
 2026-12-16 05:02 UTC | metrics | ok | 2026-12-13.csv 6 rows
 2026-12-16 06:15 UTC | draft | skip | no ready rows in Next (rows 3 and 7 still needs-grounding, rest drafted or dropped); backlog needs a weekly refill (5th day in a row)
+2026-12-17 05:02 UTC | metrics | ok | 2026-12-14.csv 12 rows
