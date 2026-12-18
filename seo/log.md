@@ -33,3 +33,4 @@ task = setup · metrics · draft · refresh · weekly · monthly · distribute. 
 2026-12-17 05:02 UTC | metrics | ok | 2026-12-14.csv 12 rows
 2026-12-17 06:10 UTC | draft | skip | no ready rows in Next (rows 3 and 7 still needs-grounding, rest drafted or dropped); backlog needs a weekly refill (6th day in a row)
 2026-12-18 05:02 UTC | metrics | ok | 2026-12-15.csv 14 rows
+2026-12-18 06:12 UTC | draft | skip | no ready rows in Next (rows 3 and 7 still needs-grounding, rest drafted or dropped); backlog needs a weekly refill (7th day in a row)
