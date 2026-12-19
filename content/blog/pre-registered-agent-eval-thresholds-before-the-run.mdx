@@ -1,0 +1,107 @@
+---
+title: 'Pre-registered agent eval: I wrote down "fail" before the run, and 4 of 5 hypotheses failed'
+slug: pre-registered-agent-eval-thresholds-before-the-run
+metaTitle: 'Pre-registered agent eval: set "fail" before the run'
+description: 'How I wrote five numeric pass/fail thresholds for an agent eval before the first run, what each one said, and how a test stops them from moving.'
+date: '2026-12-09'
+keywords:
+  - pre-registered agent eval
+  - agent eval thresholds
+  - falsifiable hypotheses llm eval
+  - how to evaluate ai agents
+  - eval pass fail criteria
+category: engineering
+author: Vitalii Serbyn
+featured: false
+---
+
+I wrote down five numeric thresholds for an agent eval before the first run, and four of the five came back FALSIFIED. The fifth could not be decided at all. That is the point of writing them first. An eval that cannot say "no" is not measuring anything.
+
+## The short version
+
+- **What I did.** For each hypothesis I fixed a number, a metric and a "falsified if" rule in a file called `RESEARCH.md` before running the model.
+- **What came out.** H1, H2, H3 and H4 were falsified. H5 was undetermined, because the thing it needed (wrong answers the model approved) never happened.
+- **What keeps it honest.** A test reads the thresholds out of `RESEARCH.md` and fails if the code uses a different number.
+- **What it does not show.** One model, ten small coding tasks, 50 answers per mode. It says nothing about other models or longer agent runs.
+
+## What "pre-registered" means for an agent eval
+
+Pre-registered means you write the pass and fail numbers down before you see any results. Scientists do it so they cannot move the goalposts after the data arrives. Agent evals have the same problem. If you run the model first and pick the bar second, any result can be called a success.
+
+The experiment is in my repo [agent-eval-labs](https://github.com/vitamin33/agent-eval-labs). The question was whether a coding agent can check its own work. A wrong answer that the agent approves is a false green, a wrong answer the checker waved through. I expected false greens to be common.
+
+I did not trust that expectation. So `experiments/verifier-gap/RESEARCH.md` says, in its own words, that each hypothesis states a threshold, the metric that decides it, and the condition under which it is falsified. A hypothesis with no falsifying outcome is not in the list.
+
+## The five thresholds I set
+
+Each one has three parts. A claim, a number and a rule for losing. Here they are as I wrote them in `RESEARCH.md`.
+
+H1 said the self-check approves wrong answers at a high rate. The threshold was a false-green rate of 15% or more. It was falsified if the upper end of the 95% confidence interval sat below 15%. My written prediction was 25 to 40%.
+
+H2 said self-checking buys little accuracy for a lot of money. Both parts had to hold: less than 10 percentage points of gain and a cost of 1.8 times or more. If either failed, H2 was falsified. I predicted 0 to 6 points at 2.0 to 2.6 times the cost.
+
+H3 said the confidence number the model reports does not match how often it is right. The threshold was an expected calibration error above 0.15. That is a standard score for how far stated confidence drifts from real accuracy. I predicted 0.20 to 0.35.
+
+H4 said a model that is right most of the time still cannot run unattended. The threshold was a gap of 20 points or more between pass@1 (right on one try) and pass^5 (right on all five tries of a task).
+
+H5 said false greens arrive with high confidence, a mean of 70 or more out of 100. The rule also said that fewer than 5 false greens means undetermined, not supported.
+
+Notice that I wrote predictions next to the thresholds. That made it easy to see later how wrong I was.
+
+## What the run said
+
+Everything below comes from the generated results block in the repo `README.md`, for the model `deepseek-v4-flash`, 200 records, 5 tries per task.
+
+H1 was falsified. The model approved 0 of 50 wrong answers, with an interval of 0.0% to 7.1%. The whole interval sits below 15%. My prediction of 25 to 40% was not close.
+
+H2 was falsified on the cost half. The gain was +2.00 points, so the "small gain" half held. But the self-check cost 1.64 times the baseline ($0.3285 against $0.2004), under the 1.8 times I had set. Both parts had to hold, so H2 fell.
+
+H3 was falsified. The calibration error was 0.0391, far under 0.15.
+
+H4 was falsified. The gap between pass@1 and pass^5 was 8.00 points (98.0% against 90.0%), under the 20 I had set.
+
+H5 was undetermined. There were 0 false greens and the rule needed at least 5.
+
+I wrote the whole story up in [Same Model, 0% and 100%](/blog/same-model-0-and-100-where-the-verifier-gap-actually-lives). Here the interesting part is how the thresholds helped. A result of "the model checked itself fine on small tasks" is easy to explain away or to oversell. A line that says H1 needs 15% and the data says at most 7.1% leaves little room to argue.
+
+## Why H5 stayed undetermined
+
+This was the case I liked most. The first calibration round measured baseline pass@1 at 98%, far above the 50 to 70% window I had planned for. With almost no wrong answers, the false-green rate had nothing to divide by. `RESEARCH.md` records this as amendment A4 and reports H1 as undetermined at that point.
+
+The easy move would have been to quietly mark H5 as "not supported" and move on. The rule I had written said undetermined, so the README says undetermined. A number that cannot be computed is reported as exactly that.
+
+## How the thresholds are kept from moving
+
+Writing a number in a file is not enough. People edit files. So `tests/test_hypotheses.py` reads `RESEARCH.md`, finds the `**Threshold:**` line of each hypothesis, and asserts that the number used in `hypotheses.py` appears there. Its docstring says it plainly: a threshold must not be quietly moved after the data is in.
+
+A second guard is about float noise. In `experiments/verifier-gap/hypotheses.py` there is a comment about two cases I hit for real. `100*(0.65-0.55)` comes out as 9.999999999999998, and an ECE of exactly 0.15 computes as 0.15000000000000002. A verdict decided by that rounding is not decided by evidence. So anything within 1e-9 of a threshold counts as sitting on it, and the table marks it as decided exactly at the threshold. I wrote more about this kind of defect in [Nine Times the Eval Tried to Lie to Me](/blog/nine-times-the-eval-tried-to-lie-to-me).
+
+## What to do on Monday
+
+Before your next agent eval run, write a short file with one block per hypothesis. Put in the metric, the number, the rule for "falsified", and what you expect to see. Commit it before you run anything. Then add one test that compares the numbers in the file with the numbers in your scoring code.
+
+Add a rule for "undetermined" too. If the sample is too small to decide, say so up front and decide what the report will print.
+
+If you are unsure how many runs you need, [The Calibration Ledger](/blog/the-calibration-ledger-58-runs-93-pass-n-is-small) shows what an interval looks like when n is small.
+
+## What this does not show
+
+One model, `deepseek-v4-flash`, and ten small coding tasks, each with a trap. The result says that on this task class, self-checking caught nothing. It does not say the same holds for longer agent runs. The repo's second experiment, which injects a wrong tool result into a twelve-step run, is a different story, and I covered it in the same-model post above.
+
+Also, the README says the thresholds were fixed in `RESEARCH.md` before any data was collected. I am reporting that from the repo. Git history shows `RESEARCH.md` first committed on 2026-08-19, the same day as the first live run, so the order inside that day is something you would need to check against the timestamps in the raw run files.
+
+## FAQ
+
+**What is a pre-registered agent eval?** An eval where the pass and fail thresholds, the metric and the rule for losing are written down before the model runs. You commit the file first and score against it later.
+
+**Does it need a statistics background?** No. A number, a metric and a "falsified if" sentence per hypothesis is enough. The confidence interval is a bonus for small samples.
+
+**What if all my hypotheses fail like these did?** Then you learned something real. Here, four falsified hypotheses meant I should measure a "verify your answer" turn on my own tasks before making it a default.
+
+**Can I change a threshold later?** Yes, in a visible amendment with a reason. In this repo, amendments are listed in `RESEARCH.md` with what they changed and what they did not.
+
+## One thing to take away
+
+An eval is only useful if it can disappoint you. Write the bar down while you still do not know the answer, and put a test between that file and your code. Then a falsified hypothesis is a result, and you do not have to explain it away.
+
+This week, pick one eval you already run. Write down what number would make you say "this failed", and check whether your scoring code would actually print that.
