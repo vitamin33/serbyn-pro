@@ -92,6 +92,19 @@ const COST: Hub = {
       ],
     },
     {
+      id: 'after-a-break',
+      heading: 'Coming back after a break',
+      context:
+        'The long break was the most expensive trigger in my logs. This post counts what each return cost and how much work came after it.',
+      posts: [
+        {
+          slug: 'claude-code-after-an-hour-idle-continue-compact-or-new-session',
+          learn:
+            'Over 60 days I came back to a session after more than an hour 1,484 times. The average rebuild cost $0.78 under 100k tokens of context and $6.06 at 600k and more. 238 rebuilds were followed by five requests or fewer.',
+        },
+      ],
+    },
+    {
       id: 'how-to-see-it',
       heading: 'How to see the cost while you work',
       context:

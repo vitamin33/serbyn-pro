@@ -40,6 +40,7 @@ table for the cannibalization check before drafting.
 
 | Date | Slug | Primary keyword |
 |---|---|---|
+| 2026-12-19 | claude-code-after-an-hour-idle-continue-compact-or-new-session | claude code compact or clear |
 | 2026-11-20 | claude-code-prompt-cache-rebuild-cost | claude code prompt cache |
 | 2026-11-20 | claude-code-prompt-cache-rebuild-triggers | claude code cache invalidation |
 | 2026-10-25 | audit-claude-code-codex-session-logs-locally | claude code session logs |
