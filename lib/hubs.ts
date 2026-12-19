@@ -91,6 +91,19 @@ const COST: Hub = {
         },
       ],
     },
+    {
+      id: 'how-to-see-it',
+      heading: 'How to see the cost while you work',
+      context:
+        'A session total does not say which message was expensive. This post is about putting the price on the screen before the message is sent.',
+      posts: [
+        {
+          slug: 'claude-code-statusline-cost-next-message',
+          learn:
+            'A status line that shows the session cost at list price, the cost of the last request, a countdown to cache expiry, and a price in dollars when the cache is cold. It covers the fields Claude Code gives a status line and where the script is.',
+        },
+      ],
+    },
   ],
   tools: ['/tools/claude-code-cache-rebuilds', '/tools/claude-code-statusline'],
   faq: [
@@ -227,6 +240,11 @@ const RELIABILITY: Hub = {
           slug: 'the-calibration-ledger-58-runs-93-pass-n-is-small',
           learn:
             'An append-only ledger of about 58 autonomous runs at about 93% pass, and why it is early evidence and does not prove reliability.',
+        },
+        {
+          slug: 'pre-registered-agent-eval-thresholds-before-the-run',
+          learn:
+            'I wrote five numeric pass and fail thresholds before the first run. Four were falsified and the fifth could not be decided. It also shows the test that stops the thresholds from moving afterwards.',
         },
       ],
     },
