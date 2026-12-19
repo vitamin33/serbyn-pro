@@ -71,7 +71,7 @@ It does not judge test quality. A weak suite that passes counts as a pass. It mi
 
 ## FAQ
 
-**Where does Claude Code store session logs?** In `~/.claude/projects`, one folder per project and one JSONL file per session. Codex stores its sessions under `~/.codex/sessions`, and archived ones under `~/.codex/archived_sessions`. Both hold every tool call with its input and output, which is what the audit reads.
+**Where does Claude Code store session logs?** In `~/.claude/projects`, one folder per project and one JSONL file per session. Codex stores its sessions under `~/.codex/sessions`, and archived ones under `~/.codex/archived_sessions`. Both hold every tool call with its input and output, which is what the audit reads. The Claude Code files also record token usage per request, which is how I measured [what a prompt-cache rebuild costs](/blog/claude-code-prompt-cache-rebuild-cost) and [what triggers one](/blog/claude-code-prompt-cache-rebuild-triggers).
 
 **Does the audit send anything anywhere?** No. The script makes no network calls, and the printed block holds counts and 6-character hashes of project folders only. If you send me the block, that is the whole of what leaves your machine.
 
