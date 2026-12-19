@@ -1,0 +1,120 @@
+---
+title: 'Claude Code after an hour idle: continue, /compact or start a new session?'
+slug: claude-code-after-an-hour-idle-continue-compact-or-new-session
+metaTitle: 'Claude Code after an hour idle: continue, compact or clear'
+description: 'I counted 1,484 returns to a Claude Code session after more than an hour away. What each one cost by context size, and how much work followed it.'
+date: '2026-12-19'
+keywords:
+  - claude code compact or clear
+  - claude code compact before break
+  - claude code resume session cost
+  - claude code idle session prompt cache
+  - claude code idle compaction
+category: engineering
+author: Vitalii Serbyn
+featured: false
+---
+
+In 60 days of my own Claude Code logs I came back to a session after more than an hour away 1,484 times, and 1,337 of those returns rebuilt the prompt cache. At list price the rebuilds cost $3,269. $748 of that paid for visits of five requests or fewer.
+
+## The short version
+
+**What I counted.** Every request in a main conversation that came more than one hour after the request before it, from 2026-10-20 to 2026-12-18.
+
+**What a return costs.** It depends on the size of the session. Under 100k tokens the average rebuild was $0.78. At 600k tokens and more it was $6.06.
+
+**What followed.** The middle case was 22 more requests. But 238 of the rebuilds were followed by five requests or fewer.
+
+**What it does not show.** The cost of the compaction request itself. My logs do not record it.
+
+## Why the first message after a break costs more
+
+Claude Code sends the whole conversation with every request. The prompt cache lets the API read most of it at a small part of the normal price. On a subscription the cache lives for one hour after the last request. The [Claude Code prompt caching docs](https://code.claude.com/docs/en/prompt-caching) list one hour for a subscription within plan usage and five minutes for an API key.
+
+After that hour the cached copy is gone. The next request writes the conversation into the cache again, at 2 times the normal input price. I call that a rebuild, and I count a request as one when it writes 50,000 tokens or more. The triggers are in [what triggers a Claude Code prompt-cache rebuild](/blog/claude-code-prompt-cache-rebuild-triggers). This post is about one of them, the long break, and about what I did after it.
+
+I am on a subscription, so none of this was billed to me. The dollars are what the same requests cost at API list price.
+
+## What one return cost, by session size
+
+The window had 1,325 sessions and 223,674 requests. Here are the returns after more than an hour, grouped by how big the context was before the break.
+
+```
+context before the break   returns  rebuilds   avg $   total $
+under 100k                      34        31    0.78        24
+100k to 300k                   823       734    1.47     1,077
+300k to 600k                   449       408    2.88     1,174
+600k and more                  178       164    6.06       994
+```
+
+Most of my returns were to mid-size sessions, and that is where most of the money went. The biggest sessions were only 178 of the returns, and they cost almost as much as the 823 in the second row.
+
+So the first thing to know before sending a message to an old session is its size. A status line can show it. Mine is in the [claude-code-statusline repository](https://github.com/vitamin33/claude-code-statusline), and it prints the price of the next message when the cache is cold.
+
+## How much work followed the rebuild
+
+A rebuild is worth paying for when a lot of work comes after it. So I counted the requests that followed each rebuild, up to the next long break or the end of the session. A request here is one call to the API. One message of mine often makes many, because each tool call is a request.
+
+```
+requests after the return   rebuilds   total $   share of $
+1                                 39       130         4%
+2 to 5                           199       618        19%
+6 to 20                          406     1,045        32%
+21 to 100                        466     1,018        31%
+over 100                         227       459        14%
+```
+
+The median was 22 requests. For most returns the session went on, and the rebuild was the price of keeping the context.
+
+The first two rows are the ones I would change. 238 rebuilds were followed by five requests or fewer, and they cost $748 together. That is 23% of what I paid for coming back. A short visit is something like one question or one small fix. For the ones that did not need the old context, a new session with a small context would have been enough.
+
+I cannot tell from the logs which of these short visits needed the old context. Some did. The count is an upper limit on what a new session would have saved.
+
+## What compaction changed
+
+Compaction is when Claude Code replaces the old part of a conversation with a summary. After it the conversation is short, so the next cache write is small. I split the returns by whether a compaction happened around the break.
+
+```
+compaction around the break     returns   avg write   avg $
+none                              1,061        288k    2.85
+in the 10 minutes before             82         93k    0.91
+between the break and return        342         62k    0.63
+```
+
+When I compacted shortly before leaving, the return wrote 93k tokens on average. With no compaction it wrote 288k.
+
+The third row needs care. In 262 of those 342 returns Claude Code compacted by itself when I came back, after the cache was already cold. The return looks cheap at $0.57 on average. But the summary has to be written by a request that reads the whole old conversation, and my session files have no usage record for that request. The docs say that after a break longer than the cache lifetime "the summarization request reprocesses that history as uncached input", and that `/compact` costs the most in that case. So the $0.57 is only the part I can see.
+
+In 58 returns the automatic compaction ran during the break, while the cache was still warm. The docs describe this: Claude Code can compact a long conversation that is left idle on the one-hour lifetime, and the `idleCompaction` setting turns it off. Those returns wrote 85k tokens on average.
+
+I did not measure whether compacting before a break saves money in total, because the cost of the summary is missing from my data. What I measured is the size of the write on return. The docs say a compaction on a warm cache costs a fraction of what the context size suggests.
+
+## What follows from the counts
+
+Three habits follow. A short question after a long break goes to a new session, and that is the 23%. A big session I mean to continue gets a `/compact` before I leave, so the return writes a short conversation. And a finished session gets no last message, because a "thanks" after two hours is a full rebuild.
+
+A team can check the same thing without my script. The [cache rebuild page](/tools/claude-code-cache-rebuilds) reads a session log in the browser and counts the rebuilds in it.
+
+## What this does not show
+
+One user, one subscription, 60 days, one way of working. I run long sessions with many subagents, and a person with short sessions will see smaller numbers.
+
+The logs do not record the summary request of a compaction, so its cost is not in any number here. The split by compaction is an observation. I did not run the same work twice, once with compaction and once without.
+
+The script reads timestamps and token counts. It does not know why I came back or whether the old context was needed.
+
+The script is [analyze_breaks.py](https://github.com/vitamin33/claude-code-statusline/blob/main/analyze_breaks.py) in the statusline repository. It reads the session files under `~/.claude/projects/` and sends nothing anywhere.
+
+## FAQ
+
+**Should I /compact or /clear before a break in Claude Code?** If you will continue the same task, compact before you leave. In my logs the return after a compaction wrote 93k tokens on average, and 288k without one. If the task is done, start a new session when you come back.
+
+**How much does it cost to resume a Claude Code session after an hour?** In my logs, from $0.78 on average for a session under 100k tokens to $6.06 for 600k and more, at list price for the cache write alone.
+
+**Does Claude Code compact a session while it is idle?** The docs say it can, for a long conversation on the one-hour cache lifetime, and that `idleCompaction` set to `false` turns it off. I saw 58 returns where an automatic compaction had run during the break while the cache was warm.
+
+**Is it cheaper to start a new session than to continue an old one?** For a short visit, yes in my data. 238 rebuilds were followed by five requests or fewer and cost $748 together.
+
+The check for your own system this week: the next time you come back to a session after lunch, look at its size before you type. Then count how many messages you send before you close it.
+
+If you lead a team and the bill for coding agents looks too high, an [LLM cost teardown](/llm-cost-teardown) starts from the same kind of count.
