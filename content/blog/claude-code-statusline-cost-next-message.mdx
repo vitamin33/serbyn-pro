@@ -1,0 +1,95 @@
+---
+title: 'Claude Code statusline cost: show the price of the next message'
+slug: claude-code-statusline-cost-next-message
+metaTitle: 'Claude Code statusline cost: price of the next message'
+description: 'A Claude Code status line that shows session cost, the cost of the last request, and what the next message will cost when the cache is cold. Segments, rules, source.'
+date: '2026-12-08'
+keywords:
+  - claude code statusline cost
+  - claude code status line cost
+  - claude code status line cache ttl
+  - claude code status line context warning
+  - claude code statusline script
+category: engineering
+author: Vitalii Serbyn
+featured: false
+---
+
+In 53 days of my own Claude Code transcripts, 1,119 prompt-cache rebuilds cost $4,612 at list price, which was 24% of everything the sessions would have cost on the API. A status line that only shows the session total cannot warn about that. So mine shows the price of the next message when the cache has gone cold.
+
+## The short version
+
+**What it shows:** session cost at list price, the cost of the last request, a countdown to cache expiry, and a price in dollars when the cache is cold.
+
+**Why those fields:** the 53-day count showed that most of the avoidable cost sat in a few requests that a session total hides.
+
+**What it does not do:** it does not change my habits by itself. It only puts the number on the screen at the moment I can still decide.
+
+**Where it is:** the [claude-code-statusline repository](https://github.com/vitamin33/claude-code-statusline), MIT licensed, bash and `jq`, for macOS and Linux.
+
+## What Claude Code gives a status line
+
+A Claude Code status line is a script. Claude Code pipes a JSON object to it on every refresh and shows whatever the script prints. The fields are listed in the [official status line documentation](https://code.claude.com/docs/en/statusline). The ones my script reads include `cost`, `context_window`, `rate_limits` and `prompt_cache`, which carries the warm or cold state, the time to live and the number of tokens a rebuild would write.
+
+The status line guides at the top of the search results for this show the session cost. That number is useful, and my script shows it too. The README labels it as the session cost at API list price, meaning what the same traffic would cost without a subscription. I am on a subscription, so none of it was billed to me. It is a measure of load.
+
+## Why the total is not enough
+
+A session total like `$294.66` in the README example does not say which messages made it. Near 700k tokens of context, one rebuild costs $7 to $14. In the 53-day count the cache hit ratio was 97.5%, so the cache was working. The cost was in the other 2.5% of requests, the ones that had to write the whole conversation again.
+
+The biggest single cause was leaving a session of 400k tokens or more idle for over an hour and then sending one more message. That was 57% of rebuild dollars. The method and the full tables are in the repository's [cache economics write-up](https://github.com/vitamin33/claude-code-statusline/blob/main/docs/cache-economics.md). I also wrote up a second count of 30 days and a correction to the first in [24% of my Claude Code spend was prompt-cache rebuilds](/blog/claude-code-prompt-cache-rebuild-cost).
+
+## The fields I added because of that
+
+**Cost of the last request.** The line shows `last $0.25` in the README example. That is what one message costs at the current context size. It makes a long session feel different, because the number grows as the conversation grows.
+
+**A countdown to cache expiry.** The segment `ttl59m` says how long a pause can last before the next message has to re-cache. It turns yellow under 5 minutes. The script sets `refreshInterval` to 60 seconds in `settings.json`, so the countdown keeps moving while the session sits idle.
+
+**A price when the cache is cold.** When the cache has expired, the segment becomes `cache ❄ cold · next msg ≈$6.59` in the README example. The price uses the write rate of the cache's own lifetime, 2 times the normal input price for the one-hour cache and 1.25 times for the five-minute one. I wanted a dollar amount, because a token count does not tell me whether to start a new session. What the message "the prompt cache has likely expired" means in detail is in [the post on what triggers a rebuild](/blog/claude-code-prompt-cache-rebuild-triggers).
+
+**The cache share of the last request.** `req 98%` is the share of input tokens in the last request that came from the cache. It turns yellow under 50%, which means that request paid to rebuild. The lifetime figure, `cache 96%` in the example, hides the current state. My screenshot from 22 September showed `cache 99%` on one line and a cold cache on the next, and both were true.
+
+**A warning after a model switch.** After a model switch above 300k tokens the script prints a warning with a price, such as `model switch at 708k re-caches everything ≈$14`, for 10 minutes. The cache belongs to one model, so a switch writes the conversation again. One caution. My first count overstated model switches, because subagents on another model were counted as switches. The correction is in the post linked above, and the warning itself is a plain rule on the model name.
+
+**Context by tokens, not by percent.** On a 1M window the bar turns yellow at 300k tokens and red at 500k. A warning at 70% of 1M fires at 700k tokens, and every request before that already re-read a large part of it. In the 53-day count, 53% of requests ran above 200k tokens.
+
+## What the cost fields are, and are not
+
+All cost fields are list price. The rates sit in one place in `analyze_cache.py`, the `PRICES` table, and commit `7c5c85f` updated it to the list rates of 2026-12-01. When prices change, that table is the one thing to edit.
+
+The cold-cache price is an estimate from the token count Claude Code reports and the write rate. I did not compare it against an invoice, because I am on a subscription.
+
+## Does it change anything
+
+I do not know. The first write-up checked three days after the warnings went in, and the numbers were inside the daily noise. Two months later rebuilds per request had not changed, and I still come back to large sessions after an hour. The warnings did not break the habit. What I use is the price on the screen, which tells me that "ok continue" in an old session costs a few dollars before any work starts.
+
+## What this does not show
+
+One person, one way of working: long sessions, big contexts, many tools. Someone who clears the session every hour will see a different table. I have not run it with other people's sessions.
+
+The status line is not a billing tool. It reads what Claude Code reports about the current session, and it keeps a few small files under `~/.claude/cache/`. The README says it runs in about 100 ms. I have not measured the effect on a very slow machine.
+
+## Try it, or count first
+
+The install is a clone and one script:
+
+```bash
+git clone https://github.com/vitamin33/claude-code-statusline
+cd claude-code-statusline && ./install.sh
+```
+
+It backs up your `settings.json` and your previous script before it changes anything. The repository has golden tests for the display, with a frozen clock, and the README says CI runs them on Ubuntu and macOS.
+
+If you want to see your own numbers before installing anything, the [cache rebuild page](/tools/claude-code-cache-rebuilds) reads a session log in your browser. For a bill that looks too high, an [LLM cost teardown](/llm-cost-teardown) starts from the same kind of count.
+
+## FAQ
+
+**Does the Claude Code status line show cost?** Yes. Claude Code sends the session cost to the status line script, and the script decides what to print. Mine shows the session total at list price and the cost of the last request.
+
+**Can a status line show what the next message will cost?** It can, when the cache is cold. Claude Code sends the number of tokens a rebuild would write. My script multiplies it by the write rate and prints the result, for example `next msg ≈$6.59` in the README.
+
+**Is the cost on a subscription real money?** In my case it was not billed. It is what the same requests cost at API list price, so it works as a measure of how heavy a session is.
+
+**Do I need the script to find my rebuilds?** No. `analyze_cache.py` in the same repository reads the transcripts under `~/.claude/projects/` and prints totals, and the cache rebuild page does the same in the browser.
+
+The lesson I keep from this. A total tells you that you spent money, and only the price of the next action tells you what to do. The check for your own system this week: look at your status line and see if it can answer what the next message costs after you have been away for an hour.
